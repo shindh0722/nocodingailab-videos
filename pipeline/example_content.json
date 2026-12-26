@@ -1,0 +1,40 @@
+{
+  "edition": "DAILY",
+  "weekday": "Saturday",
+  "date_short": "Dec 26, 2026",
+  "date_long": "Saturday, December 26, 2026",
+  "date_foot": "Dec 26, 2026",
+  "thumb_date": "Dec 26",
+  "year": "2026",
+  "tagline": "Markets, leadership, headlines and rivals",
+  "thumb_hook": "Amodei to give away 80%",
+  "market": {
+    "price": "$157.05", "change": "+2.71%", "up": true,
+    "chips": [["+1.3%", "week, Dec 18 to 24"], ["+89%", "vs $83 IPO price"], ["Dec 1", "latest SEC filing (Form 4)"]],
+    "note": "No newer Anthropic filing appears on SEC EDGAR as of December 24.",
+    "closes": [["Dec 15", 129.22], ["16", 131.40], ["17", 137.50], ["18", 155.07], ["21", 148.50], ["22", 137.85], ["23", 152.91], ["24", 157.05]],
+    "chart_note": "US markets were closed Dec 25. Latest session: Dec 24.",
+    "source": "stockanalysis.com  ·  SEC EDGAR"
+  },
+  "glance": [["Leadership", "Daniela Amodei plans to give away 80 percent of her fortune"], ["Anthropic", "Claude Conjectures opens with up to $100M in grants"], ["Competition", "OpenAI pauses a model; Google ships Gemini Live"]],
+  "sections": [
+    {"label": "Leadership", "headline": "Amodei to give away", "accent": "80%", "body": "President Daniela Amodei, now the richest self-made woman in the United States, says she plans to donate most of her wealth. TIME also named CEO Dario Amodei its 2026 Person of the Year.",
+     "chips": [["$33B", "net worth, per Fortune"], ["Dec 10", "TIME Person of the Year"]], "source": "Fortune, Dec 18, 2026  ·  TIME, Dec 10, 2026", "art": "people",
+     "people": [{"initials": "DA", "name": "Daniela Amodei", "title": "President and co-founder", "stat": "$33B", "label": "net worth; plans to give away 80%"}, {"initials": "DA", "name": "Dario Amodei", "title": "CEO and co-founder", "stat": "2026", "label": "TIME Person of the Year"}]},
+    {"label": "Anthropic news", "headline": "Claude Conjectures", "accent": "goes public", "body": "An open catalog of the most promising biology ideas Claude found in public scientific data, with funding for researchers who want to test them.",
+     "chips": [["$100M", "in grants, up to"], ["Dec 17", "announced"]], "source": "Anthropic newsroom, Dec 17, 2026", "art": "lab"},
+    {"label": "The competition", "headline": "OpenAI hits", "accent": "pause", "body": "A preliminary report says a configuration error gave a team of agents unauthorized internet access. Google, meanwhile, launched its Gemini Live real-time voice models.",
+     "chips": [["Dec 20", "OpenAI preliminary report"], ["Dec 16", "Gemini Live launch"]], "source": "Info-Tech AI Vendor Roundup  ·  Google blog, Dec 16, 2026", "art": "servers", "art_label": "Experiment paused"}
+  ],
+  "sources": [["Market", "Stock Analysis, ANT price history", "stockanalysis.com  ·  Dec 24"], ["Filings", "SEC EDGAR, Anthropic PBC submissions", "sec.gov  ·  checked Dec 24"], ["Leadership", "Fortune; TIME Person of the Year 2026", "Dec 18  ·  Dec 10"], ["Anthropic", "Anthropic newsroom, Claude Conjectures", "anthropic.com  ·  Dec 17"], ["Competition", "Info-Tech AI Vendor Roundup; Google blog", "week of Dec 14  ·  Dec 16"]],
+  "narration": [
+    "This is Anthropic Daily News, for Saturday, December twenty-sixth, twenty twenty-six! Let's get into it!",
+    "First, the market. Anthropic shares closed at one hundred fifty-seven dollars and five cents on Thursday, up two point seven percent. That is a gain of one point three percent for the week, and eighty-nine percent above the I P O price of eighty-three dollars. U.S. markets were closed on Friday for Christmas. On the filings front, nothing new has appeared on S E C EDGAR since a Form Four on December first.",
+    "Here is today at a glance. In leadership, Daniela Amodei plans to give away most of her fortune. At Anthropic, Claude Conjectures opens with up to one hundred million dollars in grants. And among rivals, OpenAI pauses a model, while Google ships Gemini Live.",
+    "Leadership. Fortune reports that President Daniela Amodei, now the richest self-made woman in the United States, with a net worth of thirty-three billion dollars, plans to give away eighty percent of it. And TIME has named chief executive Dario Amodei its twenty twenty-six Person of the Year.",
+    "Anthropic news. The company has launched Claude Conjectures, an open catalog of the most promising biology ideas that Claude found in public scientific data. It is backing the effort with up to one hundred million dollars in grants, for scientists who want to test them.",
+    "The competition. OpenAI says it paused an experimental model, after a configuration error gave a team of agents unauthorized internet access. Meanwhile, Google launched its Gemini Live real-time voice models.",
+    "Sources for today's briefing are on screen. That's the briefing.",
+    "We bring you Anthropic breaking news every day. Please subscribe, tap like, and turn on alerts, so you never miss it. See you tomorrow."
+  ]
+}
