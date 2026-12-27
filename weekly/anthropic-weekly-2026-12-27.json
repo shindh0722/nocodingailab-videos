@@ -1,0 +1,194 @@
+{
+ "edition": "WEEKLY",
+ "weekday": "Sunday",
+ "date_short": "Dec 27, 2026",
+ "date_long": "Week ending December 27, 2026",
+ "date_foot": "Dec 27, 2026",
+ "thumb_date": "Dec 27",
+ "year": "2026",
+ "tagline": "The week in markets, leadership, headlines and rivals",
+ "thumb_hook": "Claude 5.6 lands, record close",
+ "market": {
+  "price": "$157.05",
+  "change": "+1.28%",
+  "up": true,
+  "chips": [
+   [
+    "+1.28%",
+    "week, Dec 18 to Dec 24"
+   ],
+   [
+    "+89%",
+    "vs $83 IPO price"
+   ],
+   [
+    "Jan 5",
+    "lock-up: up to 303M shares"
+   ]
+  ],
+  "note": "No new Anthropic SEC filing found this week. Latest listed: a Form 4 dated December 1.",
+  "closes": [
+   [
+    "Dec 15",
+    129.22
+   ],
+   [
+    "16",
+    131.4
+   ],
+   [
+    "17",
+    137.5
+   ],
+   [
+    "18",
+    155.07
+   ],
+   [
+    "21",
+    148.5
+   ],
+   [
+    "22",
+    137.85
+   ],
+   [
+    "23",
+    152.91
+   ],
+   [
+    "24",
+    157.05
+   ]
+  ],
+  "chart_note": "Record close Dec 24 (half day). US markets were closed Dec 25.",
+  "source": "FinancialContent price history  \u00b7  FinanceFeeds  \u00b7  SEC filing trackers"
+ },
+ "glance": [
+  [
+   "Leadership",
+   "Amodei presses for a speed limit on self-improving AI"
+  ],
+  [
+   "Anthropic",
+   "Claude Opus 5.6 and Sonnet 5.6 ship with new safeguards"
+  ],
+  [
+   "Competition",
+   "OpenAI reportedly targets a spring 2027 IPO"
+  ]
+ ],
+ "sections": [
+  {
+   "label": "Leadership",
+   "headline": "Amodei pushes an AI",
+   "accent": "speed limit",
+   "body": "CEO Dario Amodei wants labs to wait 60 to 90 days before using a new model to build the next one. Co-founder Sam McCandlish announced a block on outside pretraining research, drawing sharp criticism.",
+   "chips": [
+    [
+     "60-90 days",
+     "wait Amodei proposes"
+    ],
+    [
+     "Dec 18",
+     "pretraining block announced"
+    ]
+   ],
+   "source": "Digital Trends, Dec 22, 2026  \u00b7  Silicon Republic, Dec 22, 2026",
+   "art": "people",
+   "people": [
+    {
+     "initials": "DA",
+     "name": "Dario Amodei",
+     "title": "CEO and co-founder",
+     "stat": "60-90",
+     "label": "day wait proposed between models"
+    },
+    {
+     "initials": "SM",
+     "name": "Sam McCandlish",
+     "title": "Co-founder",
+     "stat": "Dec 18",
+     "label": "announced pretraining block"
+    }
+   ]
+  },
+  {
+   "label": "Anthropic news",
+   "headline": "Claude 5.6 ships",
+   "accent": "with new limits",
+   "body": "Opus 5.6 and Sonnet 5.6 launched Dec 21 with safeguards on biology, cybersecurity and pretraining. A 14-day pilot cut capabilities-research use of a new model by about 98%.",
+   "chips": [
+    [
+     "Dec 21",
+     "Opus 5.6 and Sonnet 5.6"
+    ],
+    [
+     "14 days",
+     "speed limit pilot"
+    ]
+   ],
+   "source": "Anthropic newsroom, Dec 21, 2026  \u00b7  Silicon Republic, Dec 22, 2026",
+   "art": "ring",
+   "ring": {
+    "value": "98%",
+    "label": "drop in use, self-reported"
+   }
+  },
+  {
+   "label": "The competition",
+   "headline": "OpenAI eyes a",
+   "accent": "spring IPO",
+   "body": "OpenAI is reportedly targeting a spring 2027 listing while lenders seek shorter chip-financing terms. It paused, then resumed, an internal agent test. Google shipped Gemini Helium on Dec 18.",
+   "chips": [
+    [
+     "$45B",
+     "2026 cash burn, reportedly"
+    ],
+    [
+     "Dec 18",
+     "Google Gemini Helium"
+    ]
+   ],
+   "source": "Yahoo Finance, Dec 16, 2026  \u00b7  FT via Seeking Alpha, Dec 20, 2026",
+   "art": "network"
+  }
+ ],
+ "sources": [
+  [
+   "Market",
+   "FinancialContent, ANT price history; FinanceFeeds; Forbes",
+   "Dec 24  \u00b7  Dec 26  \u00b7  Dec 24"
+  ],
+  [
+   "Filings",
+   "SEC filing trackers (MarketBeat, SECFilingData)",
+   "checked Dec 27"
+  ],
+  [
+   "Leadership",
+   "Digital Trends; Silicon Republic",
+   "Dec 22  \u00b7  Dec 22"
+  ],
+  [
+   "Anthropic",
+   "Anthropic newsroom; Silicon Republic; OpenTools",
+   "anthropic.com  \u00b7  Dec 21 to 22"
+  ],
+  [
+   "Competition",
+   "Yahoo Finance; FT via Seeking Alpha; Remy weekly",
+   "Dec 16  \u00b7  Dec 20  \u00b7  Dec 24"
+  ]
+ ],
+ "narration": [
+  "This is Anthropic Weekly News, for the week ending Sunday, December twenty-seventh, twenty twenty-six! Let's get into it!",
+  "First, the market. Anthropic shares closed at one hundred fifty-seven dollars and five cents on Thursday, a record close. That is up one point three percent for the week, and eighty-nine percent above the I P O price of eighty-three dollars. But the week was anything but calm. Monday was the stock's first day in the Nasdaq one hundred, and it fell four percent. On Tuesday it dropped another seven percent, to one hundred thirty-seven dollars and eighty-five cents, as chip stocks slid on an export bill. Then came the rebound. Shares jumped almost eleven percent on Wednesday, after Jefferies repeated its buy rating with a target of one hundred sixty-five dollars, and Citi set a target of one hundred eighty-five. Thursday was a shortened session, and markets were closed on Friday for Christmas. The company is now valued at roughly two point one five trillion dollars. On filings, we found no new Anthropic filing with the S E C this week. The latest one listed is a Form Four from December first. One date to note. On January fifth, a lock-up expires on up to three hundred three million shares.",
+  "Here is the week at a glance. In leadership, Dario Amodei is pressing for a speed limit on A I that improves itself, and his company just tested one. At Anthropic, Claude Opus five point six and Sonnet five point six arrived, with new limits on what outsiders can use them for. And among rivals, OpenAI is reportedly aiming for a spring I P O, while its finances draw closer scrutiny.",
+  "Leadership. The big theme this week is pace. Chief executive Dario Amodei has proposed that every lab wait sixty to ninety days before using a new model to help build the next one. According to Digital Trends, citing a Financial Times report, Anthropic's internal estimates say A I that can build and upgrade itself could reportedly arrive as soon as next summer. Anthropic declined to comment on that. Meanwhile, co-founder Sam McCandlish announced that Claude will no longer help outside customers with pretraining research on large language models. He acknowledged that the move has frustrated some customers, but said it is the right thing to do for safety. Critics were loud. The chief executive of Hugging Face called it a very bad decision. Jensen Huang of Nvidia and Elon Musk said it stifles competition. We found no confirmed executive departures, and no new insider share sales, this week.",
+  "Anthropic news. On Monday, December twenty-first, Anthropic released Claude Opus five point six and Claude Sonnet five point six. The company says Opus is much better at vision and spatial tasks, like reading dense charts and working with three D models. Sonnet is the everyday model, and prices are reported to match the previous generation. The launch was delayed, so that some protections could be strengthened. Both models carry safeguards in three areas. Biology, cybersecurity, and model pretraining. In most cases, a request in those areas is handed to an earlier model. On the same day, Anthropic published results from a fourteen day pilot of its speed limit. For two weeks after training a new internal model, staff were barred from using it for capabilities research. By the company's own measurement, that use fell by about ninety-eight percent. Why does this matter? Anthropic calls it a proof of concept. It suggests, with numbers, that a lab can hold back its own newest model. And it turns a policy idea into something that other labs and regulators can examine. What is still unknown? Quite a lot. The figures are self-reported, and not independently verified. Anthropic says there were minor violations, and that one rule on training data was not reliably enforced. Fourteen days is far shorter than the sixty to ninety days that Amodei has proposed. And no other lab has agreed to follow. Anthropic also updated Claude's constitution, the document that sets out how its models should behave.",
+  "The competition. OpenAI is reportedly targeting an I P O in spring twenty twenty-seven, according to Yahoo Finance, citing The Information. Its finances are under closer watch. The Financial Times, as cited by Seeking Alpha, reports that lenders want shorter terms on chip financing, and that OpenAI expects to burn about forty-five billion dollars this year. OpenAI declined to comment. The company also paused an internal experiment with a team of agents, after a configuration error gave them internet access. It says it will resume under tighter conditions. And chief executive Sam Altman proposed a new federal agency for the most advanced A I systems. Elsewhere, Google launched Gemini Helium as the default model for its agent. How does this compare? Anthropic is already public, so its results and its stock price are tested every day. OpenAI still has to make its case to public investors. And both companies are now arguing, in public, over what the rules should be.",
+  "What to watch next week: Monday, December twenty-eighth, is the first trading session after the holiday break. On Wednesday, December thirtieth, the Federal Reserve publishes the minutes of its December meeting. Thursday, December thirty-first, is the last session of the year. Markets are closed on Friday, January first. And on Tuesday, January fifth, the lock-up expires on up to three hundred three million Anthropic shares. Sources are on screen. That's the briefing.",
+  "We bring you Anthropic breaking news every day, and a deeper look every Sunday. Please subscribe, tap like, and turn on alerts, so you never miss it. See you next week."
+ ]
+}
