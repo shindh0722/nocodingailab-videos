@@ -1,0 +1,179 @@
+{
+ "edition": "DAILY",
+ "weekday": "Monday",
+ "date_short": "Dec 28, 2026",
+ "date_long": "Monday, December 28, 2026",
+ "date_foot": "Dec 28, 2026",
+ "thumb_date": "Dec 28",
+ "year": "2026",
+ "tagline": "Markets, leadership, headlines and rivals",
+ "thumb_hook": "Claude Opus 5.6 is here",
+ "market": {
+  "price": "$157.05",
+  "change": "+2.71%",
+  "up": true,
+  "chips": [
+   [
+    "+14.2%",
+    "5 sessions, Dec 17 to 24"
+   ],
+   [
+    "+89.2%",
+    "vs $83 IPO price"
+   ],
+   [
+    "$2.04T",
+    "market value, per Kalkine"
+   ]
+  ],
+  "note": "SEC EDGAR could not be reached for today's check. No new Anthropic filing is confirmed.",
+  "closes": [
+   [
+    "Dec 15",
+    129.22
+   ],
+   [
+    "16",
+    131.4
+   ],
+   [
+    "17",
+    137.5
+   ],
+   [
+    "18",
+    155.07
+   ],
+   [
+    "21",
+    148.5
+   ],
+   [
+    "22",
+    137.85
+   ],
+   [
+    "23",
+    152.91
+   ],
+   [
+    "24",
+    157.05
+   ]
+  ],
+  "chart_note": "US markets closed Dec 25. Latest session: Dec 24.",
+  "source": "Kalkine, Dec 24  \u00b7  stockanalysis.com"
+ },
+ "glance": [
+  [
+   "Leadership",
+   "A co-founder reportedly says 2027 will feel like ten 2026s"
+  ],
+  [
+   "Anthropic",
+   "Claude Opus 5.6 and Sonnet 5.6 are out"
+  ],
+  [
+   "Competition",
+   "OpenAI introduces GPT-6.2 Cyber for security work"
+  ]
+ ],
+ "sections": [
+  {
+   "label": "Leadership",
+   "headline": "Next year will feel",
+   "accent": "10x",
+   "body": "An Anthropic co-founder reportedly told an interviewer that the coming year will feel like ten times this one. Another reportedly said the next Opus model is designed to refuse help with pretraining.",
+   "chips": [
+    [
+     "Dec 22",
+     "reported by Kalkine"
+    ],
+    [
+     "Unnamed",
+     "co-founders, per report"
+    ]
+   ],
+   "source": "Kalkine, Dec 22, 2026",
+   "art": "ring",
+   "ring": {
+    "value": "10x",
+    "label": "the pace of 2027"
+   }
+  },
+  {
+   "label": "Anthropic news",
+   "headline": "Opus 5.6 and Sonnet 5.6",
+   "accent": "arrive",
+   "body": "Anthropic released Claude Opus 5.6 and Sonnet 5.6 on Monday, December 21, with upgrades to some flagship products. The launch came weeks after the company's record initial public offering.",
+   "chips": [
+    [
+     "Dec 21",
+     "models released"
+    ],
+    [
+     "2 models",
+     "Opus 5.6 and Sonnet 5.6"
+    ]
+   ],
+   "source": "Kalkine, Dec 22, 2026  \u00b7  TechTimes, Dec 22, 2026",
+   "art": "servers",
+   "art_label": "Opus 5.6 and Sonnet 5.6"
+  },
+  {
+   "label": "The competition",
+   "headline": "OpenAI ships",
+   "accent": "GPT-6.2 Cyber",
+   "body": "OpenAI introduced GPT-6.2 Cyber, described as its best model yet for finding and patching security holes. It follows Skydive, a product for controlling a computer by voice, rolled out on December 14.",
+   "chips": [
+    [
+     "Dec 22",
+     "reported by Kalkine"
+    ],
+    [
+     "Dec 14",
+     "Skydive rollout"
+    ]
+   ],
+   "source": "Kalkine, Dec 22, 2026",
+   "art": "network"
+  }
+ ],
+ "sources": [
+  [
+   "Market",
+   "Kalkine, ANT market report; Stock Analysis history",
+   "kalkine.ca  \u00b7  Dec 24"
+  ],
+  [
+   "Filings",
+   "SEC EDGAR, not reachable today",
+   "sec.gov  \u00b7  no new filing confirmed"
+  ],
+  [
+   "Leadership",
+   "Kalkine, year-end AI report",
+   "kalkine.ca  \u00b7  Dec 22"
+  ],
+  [
+   "Anthropic",
+   "Kalkine; TechTimes, Opus 5.6 launch",
+   "Dec 22  \u00b7  Dec 22"
+  ],
+  [
+   "Competition",
+   "Kalkine, year-end AI report",
+   "kalkine.ca  \u00b7  Dec 22"
+  ]
+ ],
+ "narration": [
+  "This is Anthropic Daily News, for Monday, December twenty-eighth, twenty twenty-six! Let's get into it!",
+  "First, the market. Anthropic shares last closed at one hundred fifty-seven dollars and five cents on Thursday, up two point seven percent. That is a gain of fourteen point two percent over five sessions, and eighty-nine point two percent above the I P O price of eighty-three dollars. U.S. markets were closed on Friday for Christmas. On filings, we could not reach S E C EDGAR today, so no new filing is confirmed.",
+  "Here is today at a glance. In leadership, a co-founder reportedly says next year will feel like ten of this one. At Anthropic, Claude Opus five point six and Sonnet five point six are out. And among rivals, OpenAI introduces a new security model.",
+  "Leadership. Kalkine reports that an Anthropic co-founder told an interviewer the coming year will feel like ten times this year. Another co-founder reportedly said the next Opus model is designed to refuse requests for help with pretraining. The report did not name them.",
+  "Anthropic news. The company released Claude Opus five point six and Sonnet five point six on Monday, December twenty-first, with upgrades to some of its flagship products. The launch came weeks after its record initial public offering.",
+  "The competition. OpenAI introduced G P T six point two Cyber, described as its best model yet for finding and patching security holes. It follows Skydive, a product for controlling a computer by voice, which rolled out on December fourteenth.",
+  "Sources for today's briefing are on screen. That's the briefing.",
+  "We bring you Anthropic breaking news every day. Please subscribe, tap like, and turn on alerts, so you never miss it. See you tomorrow."
+ ]
+}
