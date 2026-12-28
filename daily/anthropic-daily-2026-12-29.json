@@ -1,0 +1,190 @@
+{
+ "edition": "DAILY",
+ "weekday": "Tuesday",
+ "date_short": "Dec 29, 2026",
+ "date_long": "Tuesday, December 29, 2026",
+ "date_foot": "Dec 29, 2026",
+ "thumb_date": "Dec 29",
+ "year": "2026",
+ "tagline": "Markets, leadership, headlines and rivals",
+ "thumb_hook": "Claude 5.6: what's new",
+ "market": {
+  "price": "$154.16",
+  "change": "-1.84%",
+  "up": false,
+  "chips": [
+   [
+    "-0.6%",
+    "5 sessions, Dec 18 to 28"
+   ],
+   [
+    "+85.7%",
+    "vs $83 IPO price"
+   ],
+   [
+    "Dec 28",
+    "last trade, delayed quote"
+   ]
+  ],
+  "note": "SEC EDGAR could not be reached for today's check. No new Anthropic filing is confirmed.",
+  "closes": [
+   [
+    "Dec 16",
+    131.4
+   ],
+   [
+    "17",
+    137.5
+   ],
+   [
+    "18",
+    155.07
+   ],
+   [
+    "21",
+    148.5
+   ],
+   [
+    "22",
+    137.85
+   ],
+   [
+    "23",
+    152.91
+   ],
+   [
+    "24",
+    157.05
+   ],
+   [
+    "28",
+    154.16
+   ]
+  ],
+  "chart_note": "Dec 28: last trade, delayed quote. Close unconfirmed.",
+  "source": "FinancialContent, ANT history, Dec 28"
+ },
+ "glance": [
+  [
+   "Leadership",
+   "No new confirmed leadership headlines today"
+  ],
+  [
+   "Anthropic",
+   "Claude 5.6 launch draws more coverage"
+  ],
+  [
+   "Competition",
+   "OpenAI reportedly eyes a spring listing"
+  ]
+ ],
+ "sections": [
+  {
+   "label": "Leadership",
+   "headline": "No new",
+   "accent": "confirmed reports",
+   "body": "Today's check found no new confirmed reports about CEO Dario Amodei, President Daniela Amodei or other senior leaders. We will update you when that changes.",
+   "chips": [
+    [
+     "0",
+     "new confirmed reports"
+    ],
+    [
+     "Dec 29",
+     "checked"
+    ]
+   ],
+   "source": "News search, Dec 29, 2026",
+   "art": "people",
+   "people": [
+    {
+     "initials": "DA",
+     "name": "Dario Amodei",
+     "title": "CEO and co-founder",
+     "stat": "0",
+     "label": "new confirmed reports"
+    },
+    {
+     "initials": "DA",
+     "name": "Daniela Amodei",
+     "title": "President and co-founder",
+     "stat": "0",
+     "label": "new confirmed reports"
+    }
+   ]
+  },
+  {
+   "label": "Anthropic news",
+   "headline": "Claude 5.6:",
+   "accent": "what's new",
+   "body": "Claude Opus 5.6 and Sonnet 5.6 launched last week. TechTimes reports enhanced coding capabilities. Bloomberg notes the release came after criticism of Claude usage limits.",
+   "chips": [
+    [
+     "Dec 22",
+     "reported by TechTimes"
+    ],
+    [
+     "2 models",
+     "Opus 5.6 and Sonnet 5.6"
+    ]
+   ],
+   "source": "TechTimes, Dec 22, 2026  \u00b7  Bloomberg Government",
+   "art": "lab"
+  },
+  {
+   "label": "The competition",
+   "headline": "OpenAI eyes a",
+   "accent": "spring IPO",
+   "body": "OpenAI executives reportedly discussed filing for an IPO as early as February, per Bloomberg citing The Information. Report dates are unverified. Micro Center pits Claude 5.6 against GPT-6.3 Astra.",
+   "chips": [
+    [
+     "February",
+     "possible filing, reportedly"
+    ],
+    [
+     "Dec 25",
+     "Micro Center roundup"
+    ]
+   ],
+   "source": "Bloomberg Government (date unverified)  \u00b7  Micro Center, Dec 25, 2026",
+   "art": "network"
+  }
+ ],
+ "sources": [
+  [
+   "Market",
+   "FinancialContent, ANT historical prices",
+   "financialcontent.com  \u00b7  Dec 28"
+  ],
+  [
+   "Filings",
+   "SEC EDGAR, not reachable today",
+   "sec.gov  \u00b7  no new filing confirmed"
+  ],
+  [
+   "Leadership",
+   "News search, no new confirmed item",
+   "checked Dec 29"
+  ],
+  [
+   "Anthropic",
+   "TechTimes; Bloomberg Government",
+   "Dec 22  \u00b7  date unverified"
+  ],
+  [
+   "Competition",
+   "Bloomberg Government; Micro Center",
+   "date unverified  \u00b7  Dec 25"
+  ]
+ ],
+ "narration": [
+  "This is Anthropic Daily News, for Tuesday, December twenty-ninth, twenty twenty-six! Let's get into it!",
+  "First, the market. Anthropic shares last traded at one hundred fifty-four dollars and sixteen cents on Monday, down one point eight percent, according to a delayed quote. We could not confirm the official close. That is a dip of zero point six percent over five sessions, and eighty-five point seven percent above the I P O price of eighty-three dollars. On filings, we could not reach S E C EDGAR today, so no new filing is confirmed.",
+  "Here is today at a glance. In leadership, no new confirmed headlines. At Anthropic, the Claude five point six launch draws more coverage. And among rivals, OpenAI reportedly eyes a spring listing.",
+  "Leadership. Our check today found no new confirmed reports about chief executive Dario Amodei, President Daniela Amodei, or other senior leaders. We will update you when that changes.",
+  "Anthropic news. Claude Opus five point six and Sonnet five point six launched last week. Tech Times reports enhanced coding capabilities. Bloomberg notes the release came after criticism of Claude usage limits.",
+  "The competition. OpenAI executives reportedly discussed filing for an I P O as early as February, according to Bloomberg, citing The Information. We could not verify the date of that report. Meanwhile, Micro Center's weekly roundup pits the new Claude models against OpenAI's G P T six point three Astra.",
+  "Sources for today's briefing are on screen. That's the briefing.",
+  "We bring you Anthropic breaking news every day. Please subscribe, tap like, and turn on alerts, so you never miss it. See you tomorrow."
+ ]
+}
