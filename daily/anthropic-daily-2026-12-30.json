@@ -1,0 +1,39 @@
+{
+ "edition": "DAILY",
+ "weekday": "Wednesday",
+ "date_short": "Dec 30, 2026",
+ "date_long": "Wednesday, December 30, 2026",
+ "date_foot": "Dec 30, 2026",
+ "thumb_date": "Dec 30",
+ "year": "2026",
+ "tagline": "Markets, leadership, headlines and rivals",
+ "thumb_hook": "ANT slips to $150.34",
+ "market": {
+  "price": "$150.34", "change": "-2.48%", "up": false,
+  "chips": [["+1.2%", "5 sessions, Dec 21 to 29"], ["+81.1%", "vs $83 IPO price"], ["2 days", "of declines from record"]],
+  "note": "SEC EDGAR could not be reached for today's check. No new Anthropic filing is confirmed.",
+  "closes": [["Dec 17", 137.50], ["18", 155.07], ["21", 148.50], ["22", 137.85], ["23", 152.91], ["24", 157.05], ["28", 154.16], ["29", 150.34]],
+  "chart_note": "Latest US session: Dec 29. Record close: $157.05 on Dec 24.",
+  "source": "FinancialContent, ANT history, Dec 29"
+ },
+ "glance": [["Leadership", "No new confirmed leadership headlines today"], ["Anthropic", "Claude 5.6 models are the latest launch"], ["Competition", "OpenAI reportedly eyes a 2027 listing"]],
+ "sections": [
+  {"label": "Leadership", "headline": "No new", "accent": "confirmed reports", "body": "Today's check found no new confirmed, dated reports about CEO Dario Amodei, President Daniela Amodei or other senior leaders in the last 24 hours. We will update you when that changes.",
+   "chips": [["0", "new confirmed reports"], ["Dec 30", "checked"]], "source": "News search, Dec 30, 2026", "art": "ring", "ring": {"value": "0", "label": "new confirmed reports"}},
+  {"label": "Anthropic news", "headline": "Claude 5.6", "accent": "still the headline", "body": "No new official announcement was confirmed in the last 24 hours. The latest launch remains Claude Opus 5.6 and Sonnet 5.6, reported on December 22. Neowin says Anthropic also raised holiday usage limits.",
+   "chips": [["Dec 22", "launch reported"], ["2 models", "Opus 5.6 and Sonnet 5.6"]], "source": "TechTimes, Dec 22, 2026  ·  Neowin", "art": "servers", "art_label": "Opus 5.6 and Sonnet 5.6"},
+  {"label": "The competition", "headline": "OpenAI eyes a", "accent": "2027 IPO", "body": "OpenAI is reportedly aiming to list in the first half of 2027, per Business Insider, and executives reportedly discussed filing as early as February, per The Information. Report dates are unverified.",
+   "chips": [["1H 2027", "listing target, reportedly"], ["February", "possible filing, reportedly"]], "source": "Business Insider via Stocktwits  ·  Bloomberg (dates unverified)", "art": "network"}
+ ],
+ "sources": [["Market", "FinancialContent, ANT historical prices", "financialcontent.com  ·  Dec 29"], ["Filings", "SEC EDGAR, not reachable today", "sec.gov  ·  no new filing confirmed"], ["Leadership", "News search, no new confirmed item", "checked Dec 30"], ["Anthropic", "TechTimes; Neowin", "Dec 22  ·  date unverified"], ["Competition", "Business Insider via Stocktwits; Bloomberg", "dates unverified"]],
+ "narration": [
+  "This is Anthropic Daily News, for Wednesday, December thirtieth, twenty twenty-six! Let's get into it!",
+  "First, the market. Anthropic shares closed at one hundred fifty dollars and thirty-four cents on Tuesday, down two point five percent. That is a second straight decline from last Thursday's record close. Even so, the stock is up one point two percent over five sessions, and eighty-one point one percent above the I P O price of eighty-three dollars. On filings, we could not reach S E C EDGAR today, so no new filing is confirmed.",
+  "Here is today at a glance. In leadership, no new confirmed headlines. At Anthropic, the Claude five point six models remain the latest launch. And among rivals, OpenAI reportedly eyes a listing next year.",
+  "Leadership. Our check today found no new confirmed reports about chief executive Dario Amodei, President Daniela Amodei, or other senior leaders. We will update you when that changes.",
+  "Anthropic news. We found no new official announcement in the last twenty-four hours. The most recent launch is Claude Opus five point six and Sonnet five point six, reported on December twenty-second. Neowin says the company also raised usage limits for the holidays.",
+  "The competition. OpenAI is reportedly aiming to go public in the first half of twenty twenty-seven, according to Business Insider. Separately, The Information reportedly says executives discussed filing as early as February. We could not verify the dates of those reports.",
+  "Sources for today's briefing are on screen. That's the briefing.",
+  "We bring you Anthropic breaking news every day. Please subscribe, tap like, and turn on alerts, so you never miss it. See you tomorrow."
+ ]
+}
