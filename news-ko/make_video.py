@@ -316,11 +316,10 @@ def thumbnail():
 body{{width:1280px;height:720px;overflow:hidden;position:relative;font-family:'Pretendard';color:#fff;background:{bg};font-variant-numeric:tabular-nums;white-space:nowrap}}
 .m{{position:absolute;right:44px;top:36px;display:flex;align-items:center;gap:14px;font-size:34px;font-weight:800;color:{mu}}}.m svg{{width:42px;height:42px}}
 .d{{position:absolute;left:44px;top:22px;font-size:88px;font-weight:900;letter-spacing:-.04em;line-height:1.15}}
-.v{{position:absolute;left:44px;top:136px}}.v small{{display:block;font-size:46px;font-weight:800;color:{mu};line-height:1.15}}.v b{{display:block;font-size:164px;font-weight:900;letter-spacing:-.05em;line-height:1.02}}
-.c{{position:absolute;right:120px;top:94px}}.l{{position:absolute;left:0;right:0;top:376px;bottom:0;background:#fff;padding:14px 44px 0}}
+.v{{position:absolute;left:44px;top:128px}}.v small{{display:block;font-size:46px;font-weight:800;color:{mu};line-height:1.15}}.v b{{display:flex;align-items:center;font-size:196px;font-weight:900;letter-spacing:-.05em;line-height:.94}}
+.v svg{{margin-left:34px;flex:none}}.l{{position:absolute;left:0;right:0;top:376px;bottom:0;background:#fff;padding:14px 44px 0}}
 .l p{{height:106px;display:flex;align-items:center;font-size:{fs}px;font-weight:900;letter-spacing:-.045em}}.l i{{width:14px;height:60px;border-radius:4px;background:currentColor;margin-right:24px}}</style></head><body>
-<svg class="c" width="330" height="270" viewBox="0 0 330 270"><path d="M165 6 L324 146 H232 V264 H98 V146 H6 Z" fill="#fff" stroke="#fff" stroke-width="12" stroke-linejoin="round" transform="{"" if up else "rotate(180 165 135)"}"/></svg>
-<div class="m">{LOGO}{NAME}</div><div class="d">{E(date)}</div><div class="v"><small>{E(lab)}</small><b>{E(val)}</b></div><div class="l">{li}</div></body></html>"""
+<div class="m">{LOGO}{NAME}</div><div class="d">{E(date)}</div><div class="v"><small>{E(lab)}</small><b>{E(val)}<svg width="132" height="140" viewBox="0 0 132 140"><path d="M66 6 L126 70 H92 V134 H40 V70 H6 Z" fill="#ffd91a" stroke="#ffd91a" stroke-width="10" stroke-linejoin="round" transform="{"" if up else "rotate(180 66 70)"}"/></svg></b></div><div class="l">{li}</div></body></html>"""
     with sync_playwright() as p:
         b = p.chromium.launch(**BROWSER); pg = b.new_page(viewport={"width": 1280, "height": 720}); pg.set_content(html); pg.wait_for_timeout(300)
         wide = pg.evaluate("Math.max(...[...document.querySelectorAll('.l p')].map(e=>{const r=document.createRange();r.selectNodeContents(e);return r.getBoundingClientRect().right}))")
