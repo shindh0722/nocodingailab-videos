@@ -1,8 +1,8 @@
 """Cover designs. Each shows the date in large type, the percent change with an arrow, and the share price line of the last month.
-Red is up and blue is down. 1: dark market board. 2: desk calendar. 3: giant figure."""
+Red is up and blue is down. 1: dark market board. 2: desk calendar with up to 3 headlines (the owner's pick). 3: giant figure."""
 FIT = """document.querySelectorAll('.fit').forEach(e=>{let f=parseFloat(getComputedStyle(e).fontSize);while(e.offsetWidth>+e.dataset.w&&f>60){f-=2;e.style.fontSize=f+'px'}})"""
 
-def cover(design, rows, val, lab, date, chip, big, price, LOGO, NAME):
+def cover(design, rows, val, lab, date, chip, big, price, LOGO, NAME, items=()):
     up = not val.startswith("-"); v = [x[3] for x in rows]; vol = [x[4] for x in rows]; lo, hi = min(v), max(v)
     def pt(x0,x1,t,b): return [(x0+(x1-x0)*i/(len(v)-1), b-(a-lo)/((hi-lo) or 1)*(b-t)) for i,a in enumerate(v)]
     def L(P): return " ".join(f"{x:.1f},{y:.1f}" for x,y in P)
@@ -25,16 +25,17 @@ def cover(design, rows, val, lab, date, chip, big, price, LOGO, NAME):
     <div class="a" style="right:{1280-ex-70:.0f}px;top:{ey+46:.0f}px;font-size:54px;font-weight:900;letter-spacing:-.02em;text-shadow:0 2px 14px #000">{price}</div>'''
     # 2 달력
     c="#e0162b" if up else "#1457e6"; cd="#a90d1f" if up else "#0b3aa8"; tint="#ffe9e9" if up else "#e6eeff"
-    P=pt(24,650,48,236); ex,ey=P[-1]
+    P=pt(20,680,28,112); ex,ey=P[-1]
     h2=f'''<style>{B}body{{background:linear-gradient(120deg,{tint},#ffffff 75%);color:#0a0f1c}}</style>
     <div class="a" style="left:-140px;top:-120px;width:560px;height:1000px;background:{c};transform:rotate(9deg)"></div>
     <div class="a" style="left:44px;top:74px;width:440px;height:580px;border-radius:34px;background:#fff;box-shadow:0 34px 60px #0a0f1c59,0 6px 0 #d5dbe7,0 12px 0 #c3cbdb;transform:rotate(-2.5deg);text-align:center;overflow:hidden">
     <div style="height:166px;background:#0a0f1c;color:#fff;font-size:98px;font-weight:900;line-height:196px">{big[0]}</div><div style="font-size:318px;font-weight:900;line-height:.98;letter-spacing:-.07em;padding-right:20px;margin-top:-4px">{big[1]}</div><div style="font-size:74px;font-weight:900;color:{c};line-height:1;margin-top:-4px">{big[2]}</div></div>
     <svg class="a" style="left:84px;top:36px;transform:rotate(-2.5deg)" width="360" height="90">{"".join(f'<rect x="{x}" y="6" width="24" height="76" rx="12" fill="#e9edf5" stroke="#5a6680" stroke-width="5"/>' for x in (62,274))}</svg>
     <div class="a f n" style="right:44px;top:34px;color:#3b465e">{nm}</div>
-    <div class="a" style="left:548px;top:104px;font-size:52px;font-weight:800;color:#3b465e;line-height:1.2">ANT {lab}</div>
-    <div class="a f fit" data-w="696" style="left:538px;top:160px;font-size:200px;font-weight:900;line-height:1.05;letter-spacing:-.065em;color:{c};gap:14px"><span>{val}</span>{arr(88,c)}</div>
-    <div class="a" style="left:544px;top:380px;width:694px;height:306px;border-radius:26px;background:#fff;box-shadow:0 16px 40px #0a0f1c26;overflow:hidden"><svg width="694" height="306"><defs><linearGradient id="g" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="{c}" stop-opacity=".42"/><stop offset="1" stop-color="{c}" stop-opacity=".04"/></linearGradient></defs>{"".join(f'<line x1="0" x2="694" y1="{y}" y2="{y}" stroke="#dfe4ee" stroke-width="2"/>' for y in (76,152,228))}<polygon points="0,306 0,{P[0][1]:.0f} {L(P[:-1])} {ex-20:.0f},{ey:.0f} {ex-20:.0f},306" fill="url(#g)"/><polyline points="{L(P[:-1])} {ex-20:.0f},{ey:.0f}" fill="none" stroke="{c}" stroke-width="13" stroke-linejoin="round" stroke-linecap="round"/><circle cx="{ex-20:.0f}" cy="{ey:.0f}" r="17" fill="#fff" stroke="{c}" stroke-width="10"/></svg></div>'''
+    <div class="a" style="left:548px;top:88px;font-size:46px;font-weight:800;color:#3b465e;line-height:1.2">ANT {lab}</div>
+    <div class="a f fit" data-w="696" style="left:538px;top:134px;font-size:200px;font-weight:900;line-height:1.05;letter-spacing:-.065em;color:{c};gap:14px"><span>{val}</span>{arr(88,c)}</div>
+    <div class="a" style="left:544px;top:318px;width:694px;height:144px;border-radius:26px;background:#fff;box-shadow:0 16px 40px #0a0f1c26;overflow:hidden"><svg width="694" height="144"><defs><linearGradient id="g" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="{c}" stop-opacity=".42"/><stop offset="1" stop-color="{c}" stop-opacity=".04"/></linearGradient></defs>{"".join(f'<line x1="0" x2="694" y1="{y}" y2="{y}" stroke="#dfe4ee" stroke-width="2"/>' for y in (48,96))}<polygon points="0,144 0,{P[0][1]:.0f} {L(P[:-1])} {ex-20:.0f},{ey:.0f} {ex-20:.0f},144" fill="url(#g)"/><polyline points="{L(P[:-1])} {ex-20:.0f},{ey:.0f}" fill="none" stroke="{c}" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/><circle cx="{ex-20:.0f}" cy="{ey:.0f}" r="13" fill="#fff" stroke="{c}" stroke-width="8"/></svg></div>
+<div class="a" style="left:548px;top:478px;width:700px">{"".join(f'<div class="f" style="height:74px"><i style="width:12px;height:46px;border-radius:4px;background:{c};margin-right:18px;flex:none"></i><span class="f fit" data-w="664" style="flex:none;font-size:66px;font-weight:900;letter-spacing:-.05em;line-height:1.1">{x}</span></div>' for x in items)}</div>'''
     # 3 초대형 숫자
     P=pt(-10,1200,500,672); ex,ey=P[-1]
     h3=f'''<style>{B}body{{background:#fff;color:#0a0f1c}}</style>
