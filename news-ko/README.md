@@ -13,6 +13,7 @@ The owner chose this list after the task text was written, so use it instead of 
 ## Channel post (asked for by the owner on 2026-12-30, daily only)
 The build also writes `post.png` (square summary image) and `post.txt` (its caption) for the channel's posts tab. The owner puts them there by hand, because no tool here can publish a post.
 - Always write `post_items` in the content: 5 headlines, most important first, at most 24 characters each, factual, all covered in the video, and none that repeats one of the first two events of the calendar. `$P make_video.py content.json outdir --post` makes only these two files, in seconds. Look at the image.
+- The owner wants the notice `투자 권유가 아닙니다` on every post. It is built into the image (yellow strip) and the caption: never remove or shorten it.
 - Release the video first. Then copy `post.png` to `/mnt/project-files/anthropic-news/post/YYYY-MM-DD.png`, and in the report of STEP 5 attach it (`attached_outputs`) and add the text of `post.txt` in a code block, with `VIDEO_URL` replaced by the YouTube link. Add one line: `채널 게시물용 이미지와 글이에요. 이미지를 저장하고 글을 복사해서 올려 주세요.`
 - If the video was uploaded as private, say that the post should wait until it is public. If the image fails, the video still goes out; say so in the report.
 
