@@ -303,22 +303,33 @@ def render(durs, seg):
     os.replace(tmp, os.path.join(OUTDIR, "video.mp4"))
 
 def thumbnail():
-    rows = MK["H"][-20:]; vals = [x[3] for x in rows]; lo, hi = min(vals), max(vals); col = cc(MK["chg"]); x0, x1, y0, y1 = 0, 640, 20, 300; n = len(vals) - 1
-    P = [(x0 + (x1 - x0) * i / n, y1 - (v - lo) / (hi - lo) * (y1 - y0)) for i, v in enumerate(vals)]; line = " ".join(f"{x:.0f},{y:.0f}" for x, y in P)
-    hook = E(C.get("thumb_hook", "")); hs = 104 if len(hook) <= 13 else 88 if len(hook) <= 16 else 72
-    html = f"""<html><head><meta charset="utf-8"><style>*{{margin:0;padding:0;box-sizing:border-box;word-break:keep-all}}
-body{{width:1280px;height:720px;overflow:hidden;font-family:'Pretendard';color:#eef2f9;background:#0b1325;font-variant-numeric:tabular-nums}}
-.m{{position:absolute;left:0;right:0;top:0;height:92px;background:#070c18;border-bottom:3px solid #26344f;display:flex;align-items:center;gap:16px;padding:0 48px;font-size:42px;font-weight:800}}.m svg{{width:50px;height:50px}}.m span{{margin-left:auto;font-weight:700;color:#c9d3e6}}
-.p{{position:absolute;left:48px;top:128px}}.p small{{display:block;font-size:40px;font-weight:700;color:#93a1bd}}.p b{{display:block;font-size:158px;font-weight:900;letter-spacing:-.04em;line-height:1.08}}.p i{{font-style:normal;font-size:72px;font-weight:800;color:{col}}}
-.h{{position:absolute;left:0;right:0;bottom:0;height:206px;background:#ff6b3d;color:#0a0f1c;display:flex;align-items:center;padding:0 48px;font-size:{hs}px;font-weight:900;letter-spacing:-.04em;white-space:nowrap}}
-svg.c{{position:absolute;right:0;top:150px;width:590px;height:330px}}</style></head><body>
-<svg class="c" viewBox="0 0 640 340" preserveAspectRatio="none"><polygon points="0,340 {line} 640,340" fill="{col}" fill-opacity=".14"/><polyline points="{line}" fill="none" stroke="{col}" stroke-width="9" stroke-linejoin="round"/></svg>
-<div class="m">{LOGO}{NAME}<span>{E(C["thumb_date"])}</span></div><div class="p"><small>ANT 종가</small><b>${MK["close"]:.2f}</b><i>{arrow(MK["chg"])} {abs(MK["chg"]):.2f}%</i></div><div class="h">{hook}</div></body></html>"""
+    """Cover: date with weekday, change from the previous close, and the day's main headlines (the owner's own spec)."""
+    light = C.get("thumb_theme") == "light"; bg, fg, mu, ln = ("#f4f6fa", "#0a0f1c", "#55627c", "#cfd6e4") if light else ("#0a1020", "#ffffff", "#c9d3e6", "#26344f")
+    lab, val = (C["thumb_change"] if C.get("thumb_change") else ["ANT 전일 대비", pct(MK["chg"], 2 if abs(MK["chg"]) < 9.995 else 1)])
+    up = not str(val).startswith("-"); col = ("#e02f40" if up else "#1f6bff") if light else (UPC if up else DNC); acc = "#e8481c" if light else "#ff7a4d"
+    rows = MK["H"][-30:]; v = [x[3] for x in rows]; lo, hi = min(v), max(v); w, h = 560, 270
+    P = [((w - 40) * i / (len(v) - 1), h - 30 - (a - lo) / (hi - lo) * (h - 70)) for i, a in enumerate(v)]; l = " ".join(f"{x:.0f},{y:.0f}" for x, y in P)
+    items = [str(x) for x in C.get("thumb_items") or [C["thumb_hook"]]][:3]; fs = min([88] + [int(1130 / (sum(.92 if ord(c) > 0x2000 else .5 for c in x))) for x in items])
+    d = MK["day"] if "date_foot" not in C else TODAY
+    date = C.get("thumb_date_text") or f"{d.month}월 {d.day}일 ({'월화수목금토일'[d.weekday()]})"
+    li = "".join(f'<p style="color:{acc if n == 0 else fg}"><i></i>{E(x)}</p>' for n, x in enumerate(items))
+    html = f"""<html><head><meta charset="utf-8"><style>*{{margin:0;padding:0;box-sizing:border-box}}
+body{{width:1280px;height:720px;overflow:hidden;position:relative;font-family:'Pretendard';color:{fg};background:{bg};font-variant-numeric:tabular-nums;white-space:nowrap}}
+.m{{position:absolute;right:44px;top:36px;display:flex;align-items:center;gap:14px;font-size:34px;font-weight:800;color:{mu}}}.m svg{{width:42px;height:42px}}
+.d{{position:absolute;left:44px;top:22px;font-size:88px;font-weight:900;letter-spacing:-.04em;line-height:1.15}}
+.v{{position:absolute;left:44px;top:136px}}.v small{{display:block;font-size:46px;font-weight:800;color:{mu};line-height:1.15}}.v b{{display:block;font-size:164px;font-weight:900;letter-spacing:-.05em;line-height:1.02;color:{col}}}
+.c{{position:absolute;right:0;top:96px}}.l{{position:absolute;left:44px;right:44px;top:374px;border-top:4px solid {ln};padding-top:12px}}
+.l p{{height:106px;display:flex;align-items:center;font-size:{fs}px;font-weight:900;letter-spacing:-.045em}}.l i{{width:14px;height:60px;border-radius:4px;background:currentColor;margin-right:24px}}</style></head><body>
+<svg class="c" width="{w}" height="{h}" viewBox="0 0 {w} {h}"><polygon points="0,{h} {l} {w-40},{h}" fill="{col}" fill-opacity=".15"/><polyline points="{l}" fill="none" stroke="{col}" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/><circle cx="{P[-1][0]:.0f}" cy="{P[-1][1]:.0f}" r="15" fill="#fff" stroke="{col}" stroke-width="8"/></svg>
+<div class="m">{LOGO}{NAME}</div><div class="d">{E(date)}</div><div class="v"><small>{E(lab)}</small><b>{E(val)}</b></div><div class="l">{li}</div></body></html>"""
     with sync_playwright() as p:
         b = p.chromium.launch(**BROWSER); pg = b.new_page(viewport={"width": 1280, "height": 720}); pg.set_content(html); pg.wait_for_timeout(300)
+        wide = pg.evaluate("Math.max(...[...document.querySelectorAll('.l p')].map(e=>{const r=document.createRange();r.selectNodeContents(e);return r.getBoundingClientRect().right}))")
+        assert wide <= 1250, f"cover headline too wide ({wide:.0f}px)"
         pg.screenshot(path=os.path.join(OUTDIR, "thumb.png")); b.close()
 
 if __name__ == "__main__":
+    if "--thumb" in sys.argv: os.makedirs(OUTDIR, exist_ok=True); thumbnail(); sys.exit()
     if STATS:
         print(f'{MK["day"]} close {MK["close"]:.2f} change {pct(MK["chg"])} volume {hangul_vol(MK["vol"])} vs 1-month average {MK["vol_vs"]:+.0f}%')
         for p in MK["P"]: print(f'{p["name"]} ({p["basis"]} {p["base"]:.2f}, {p["days"]} sessions): {pct(p["chg"],1)} high {p["high"]:.2f} low {p["low"]:.2f} average volume {hangul_vol(p["vol"])}')
