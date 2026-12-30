@@ -44,11 +44,11 @@ def ending(script, heard):
     return sum(m.size for m in SequenceMatcher(None, a, b, autojunk=False).get_matching_blocks()) / max(1, len(a))
 
 class Ear:
-    def __init__(self, cache):
+    def __init__(self, cache, threads=4):
         import sherpa_onnx as so
         d = glob.glob(os.path.join(cache, "sherpa-onnx-zipformer-korean*", ""))[0]
         self.r = so.OfflineRecognizer.from_transducer(encoder=d + "encoder-epoch-99-avg-1.int8.onnx", decoder=d + "decoder-epoch-99-avg-1.onnx",
-            joiner=d + "joiner-epoch-99-avg-1.int8.onnx", tokens=d + "tokens.txt", num_threads=4)
+            joiner=d + "joiner-epoch-99-avg-1.int8.onnx", tokens=d + "tokens.txt", num_threads=threads)
     def __call__(self, a, sr):
         import numpy as np
         a = np.concatenate([np.zeros(int(.3 * sr), "float32"), a, np.zeros(int(.4 * sr), "float32")])

@@ -3,7 +3,10 @@
 1. `bash setup.sh` prints `SETUP OK`.
 2. `P=~/.cache/ant-news-ko/venv/bin/python`
 3. `$P make_video.py --stats content.json` prints the price change, high, low and volume for 1 week, 1 month and 1 year (or since listing). Use these figures in the narration. Do not work them out by hand.
-4. `$P make_video.py content.json outdir` builds `video.mp4`, `thumb.png`, `info.json` (duration, chapter lines) and one `check_sceneN.jpg` per segment. It prints `OK` at the end. A 4-minute video takes about 8 to 10 minutes, so run it in the background.
+4. `$P make_video.py content.json outdir` builds `video.mp4`, `thumb.png`, `info.json` (duration, chapter lines) and one `check_sceneN.jpg` per segment. It prints `OK` at the end. A 4-minute video takes about 5 minutes, so run it in the background.
+
+## Deadline: the daily must be on YouTube before 7:00 Korean time (the owner listens on the way to work)
+The run starts at 6:05, five minutes after the US close in winter (6:00 Korean time; 5:00 in US summer time). Plan: run `setup.sh` in the background while you search; collect the news first (done by 6:22); read the closing price and volume last, just before writing the content (by 6:27), because price pages lag behind the close, and check that the date on the page is the session that has just ended; start the build by 6:32; upload by 6:45. If only the final volume is not settled yet, use the latest dated figure and say `잠정`. If the first price page still shows the day before, try the other sources and wait up to 5 minutes before you use SAFE MODE. Do not cut the checks to save time: a correct video at 7:10 is better than a wrong one at 6:50.
 
 `content.json` follows `example_content.json`.
 
@@ -22,6 +25,7 @@
 - `sources`: up to 8 rows. `cta`.
 
 ## Style (chosen by the owner)
+The channel's profile picture (`logo.png`) is on the first and last screens, in the top bar and on the cover. Keep it. Small text must be easy to read on a phone.
 This is a professional stock news programme. Screens look like a finance desk: charts with axes and dates, tables, plain dark background, one accent colour. Red means up and blue means down, as on Korean brokerage screens. No characters, cute props, emojis, jokes or teaser questions.
 - Headlines are sober statements of fact: `구글 코드 유출, 오픈AI 상장 준비`, not `무슨 일?`.
 - Narration sounds like a market news anchor: formal `-습니다` endings, terms such as `마감`, `전 거래일보다`, `상승`, `하락`, `웃돌았습니다`. No exclamation marks and no chatty lead-ins such as `한눈에 펼쳐보겠습니다` or `왜 중요할까요?`.

@@ -1,6 +1,6 @@
 """오늘의 앤트로픽(ANT) 뉴스 video builder, scene list edition (Korean, DAILY or WEEKLY).
 Usage: python make_video.py content.json outdir   |   python make_video.py --stats content.json   (see README.md)"""
-import calendar, hashlib, math, subprocess, os, re, sys, json, html as _html
+import base64, calendar, hashlib, math, subprocess, os, re, sys, json, html as _html
 import datetime as _dt
 from playwright.sync_api import sync_playwright
 
@@ -46,7 +46,7 @@ UP = MK["chg"] >= 0
 def pct(x, n=2): return f"{x:+.{n}f}%"
 
 # Finance desk look: navy surfaces, white type, one orange accent. Korean market colours: red is up, blue is down.
-UPC, DNC, ACC, TX, MU, LN = "#f04452", "#4a90ff", "#ff6b3d", "#eef2f9", "#93a1bd", "#26344f"
+UPC, DNC, ACC, TX, MU, LN = "#f04452", "#4a90ff", "#ff6b3d", "#eef2f9", "#b7c4dc", "#26344f"
 CSS = """
 *{box-sizing:border-box;margin:0;padding:0;word-break:keep-all}
 html,body{width:1920px;height:1080px;background:transparent;font-family:'Pretendard',sans-serif;color:#eef2f9;overflow:hidden;font-variant-numeric:tabular-nums}
@@ -56,49 +56,49 @@ html,body{width:1920px;height:1080px;background:transparent;font-family:'Pretend
 .word{font-size:40px;font-weight:800;letter-spacing:-.01em}
 .tk{margin-left:auto;font-size:32px;font-weight:600;color:#c9d3e6;display:flex;gap:18px;align-items:baseline}.tk b{font-weight:800;color:#eef2f9}
 .md{font-size:32px;font-weight:600;color:#c9d3e6;border-left:2px solid #26344f;padding-left:28px;margin-left:12px}
-.foot{position:absolute;left:72px;right:72px;bottom:34px;display:flex;justify-content:space-between;font-size:25px;color:#93a1bd}
+.foot{position:absolute;left:72px;right:72px;bottom:34px;display:flex;justify-content:space-between;font-size:25px;color:#b7c4dc}
 .art{position:absolute}
 .fg{position:absolute;inset:0}
 .hd{position:absolute;left:72px;right:72px;top:142px}
 .hd .l{font-size:32px;font-weight:700;color:#ff6b3d}
 .hd .t{color:#ffe14d;font-size:70px;font-weight:800;letter-spacing:-.02em;line-height:1.18;margin-top:4px}
-.hd .t small{font-size:34px;font-weight:500;color:#93a1bd;letter-spacing:0;margin-left:20px}
+.hd .t small{font-size:34px;font-weight:500;color:#b7c4dc;letter-spacing:0;margin-left:20px}
 table{border-collapse:collapse;width:100%}
 td,th{text-align:left;font-weight:500}
 .kf{position:absolute;left:72px;top:330px;width:700px}
 .kf .px{font-size:132px;font-weight:800;letter-spacing:-.03em;line-height:1}
 .kf .ch{font-size:50px;font-weight:700;margin:12px 0 26px}
-.kf td{font-size:36px;padding:15px 0;border-top:2px solid #26344f;color:#93a1bd}.kf td+td{text-align:right;color:#eef2f9;font-weight:700}
+.kf td{font-size:36px;padding:15px 0;border-top:2px solid #26344f;color:#b7c4dc}.kf td+td{text-align:right;color:#eef2f9;font-weight:700}
 .pt{position:absolute;left:72px;top:318px;width:900px}
-.pt th{font-size:27px;color:#93a1bd;padding:0 0 14px;text-align:right}.pt th:first-child{text-align:left}
-.pt td{font-size:40px;font-weight:700;border-top:2px solid #26344f;padding:30px 0;text-align:right}.pt td:first-child{text-align:left}.pt td small{display:block;font-size:25px;font-weight:500;color:#93a1bd;margin-top:6px}
+.pt th{font-size:27px;color:#b7c4dc;padding:0 0 14px;text-align:right}.pt th:first-child{text-align:left}
+.pt td{font-size:40px;font-weight:700;border-top:2px solid #26344f;padding:30px 0;text-align:right}.pt td:first-child{text-align:left}.pt td small{display:block;font-size:28px;font-weight:500;color:#b7c4dc;margin-top:6px}
 .nt{position:absolute;left:72px;font-size:34px;line-height:1.5;color:#c9d3e6}
 .bd{position:absolute;left:72px;right:72px;top:318px}
 .bd .r{display:grid;grid-template-columns:70px 170px 1fr 230px;gap:24px;align-items:center;height:146px;border-top:2px solid #26344f;padding:0 30px;border-left:8px solid transparent}
 .bd .r:last-child{border-bottom:2px solid #26344f}
-.bd .no{font-size:42px;font-weight:700;color:#93a1bd}.bd .k{font-size:34px;font-weight:700;color:#93a1bd}.bd .x{font-size:50px;font-weight:700;letter-spacing:-.015em;line-height:1.2;color:#c9d3e6}.bd .w{font-size:31px;color:#93a1bd;text-align:right}
+.bd .no{font-size:42px;font-weight:700;color:#b7c4dc}.bd .k{font-size:34px;font-weight:700;color:#b7c4dc}.bd .x{font-size:50px;font-weight:700;letter-spacing:-.015em;line-height:1.2;color:#c9d3e6}.bd .w{font-size:34px;color:#b7c4dc;text-align:right}
 .bd .on{background:#17233d;border-left-color:#ff6b3d}.bd .on .x,.bd .on .no{color:#fff}.bd .on .k,.bd .on .w{color:#ffb79e}
 .bd .next .x{color:#7d8aa5}
 .st{position:absolute;left:72px;top:336px;width:1130px}
 .st .r{display:grid;grid-template-columns:190px 1fr;gap:26px;border-top:2px solid #26344f;padding:28px 0}
 .st .r b{font-size:34px;font-weight:700;color:#ff8a63;line-height:1.5}.st .r span{font-size:39px;line-height:1.42;font-weight:500}
 .sd{position:absolute;right:72px;top:336px;width:560px;background:#111b30;border:2px solid #26344f;padding:26px 36px 14px}
-.sd h4{font-size:30px;font-weight:700;color:#93a1bd;margin-bottom:12px}
-.sd div{border-top:2px solid #26344f;padding:20px 0}.sd b{display:block;font-size:56px;font-weight:800;letter-spacing:-.02em;line-height:1.15}.sd span{font-size:29px;color:#93a1bd}
+.sd h4{font-size:32px;font-weight:700;color:#b7c4dc;margin-bottom:12px}
+.sd div{border-top:2px solid #26344f;padding:16px 0}.sd b{display:block;font-size:56px;font-weight:800;letter-spacing:-.02em;line-height:1.15}.sd span{display:block;font-size:36px;font-weight:600;color:#e6ecf7;letter-spacing:-.02em;margin-top:4px;white-space:nowrap}
 .cal{position:absolute;left:72px;right:72px;top:300px}
 .cal td{font-size:39px;font-weight:700;border-top:2px solid #26344f;height:81px;white-space:nowrap}.cal td:first-child{width:290px;color:#ff8a63}.cal td:nth-child(3){font-size:32px;font-weight:500;color:#c9d3e6}.cal td:last-child{width:130px;text-align:right;font-size:34px;color:#eef2f9}.cal i{display:inline-block;width:20px;height:20px;margin-right:18px}
 .lg{position:absolute;right:72px;top:206px;display:flex;gap:30px;font-size:29px;font-weight:600;color:#c9d3e6}.lg i{display:inline-block;width:22px;height:22px;margin-right:10px;vertical-align:-2px}
 .mos{position:absolute;left:72px;right:72px;top:276px;display:grid;grid-template-columns:1fr 1fr;gap:44px}
-.mo h3{font-size:38px;font-weight:800;margin-bottom:8px}.mo table{table-layout:fixed}.mo th{font-size:26px;color:#93a1bd;text-align:left;padding:0 0 6px 10px}
+.mo h3{font-size:38px;font-weight:800;margin-bottom:8px}.mo table{table-layout:fixed}.mo th{font-size:26px;color:#b7c4dc;text-align:left;padding:0 0 6px 10px}
 .mo td{height:98px;border:2px solid #22304a;vertical-align:top;padding:3px 5px;font-size:27px;font-weight:600;line-height:1.05}.mo .we{color:#6f7d99}.mo .o{border-color:#141d31}.mo .ev{background:#17233d;color:#fff}.mo .td{outline:3px solid #eef2f9;outline-offset:-3px}
 .mo b{display:block;font-size:27px;font-weight:700;line-height:30px;margin-top:2px;text-align:center;letter-spacing:-.04em;white-space:nowrap}
 .src{position:absolute;left:72px;right:72px;top:300px}
-.src td{font-size:33px;border-top:2px solid #26344f;height:72px;color:#c9d3e6}.src td:first-child{width:300px;font-weight:700;color:#eef2f9}.src td:last-child{text-align:right;color:#93a1bd;font-size:29px}
+.src td{font-size:33px;border-top:2px solid #26344f;height:72px;color:#c9d3e6}.src td:first-child{width:300px;font-weight:700;color:#eef2f9}.src td:last-child{text-align:right;color:#b7c4dc;font-size:29px}
 .it{position:absolute;left:72px;top:168px;width:820px}
-.it .a{font-size:108px;font-weight:900;letter-spacing:-.035em;line-height:1.14}
-.it .d{font-size:44px;font-weight:600;color:#c9d3e6;margin-top:26px}
+.it .lk{display:flex;align-items:center;gap:36px}.big{width:270px;height:270px;flex:none}.it .a{white-space:nowrap;font-size:82px;font-weight:900;letter-spacing:-.035em;line-height:1.14}
+.it .d{font-size:50px;font-weight:700;color:#eef2f9;margin-top:34px}
 .it ol{list-style:none;margin-top:36px}.it li{font-size:36px;font-weight:600;border-top:2px solid #26344f;padding:15px 0;color:#c9d3e6}.it li i{font-style:normal;color:#ff8a63;display:inline-block;width:70px;font-weight:700}
-.ct{position:absolute;left:72px;top:250px;width:1776px}
+.ct{position:absolute;left:72px;top:210px;width:1776px}.ct .big{position:absolute;right:0;top:0;width:340px;height:340px}
 .ct .a{font-size:92px;font-weight:900;letter-spacing:-.03em;line-height:1.2}.ct p{font-size:42px;color:#c9d3e6;margin:22px 0 56px;line-height:1.5}
 .ct td{font-size:44px;font-weight:700;border-top:2px solid #26344f;height:112px}.ct td:first-child{width:420px;color:#ff8a63}.ct td:last-child{font-weight:500;color:#c9d3e6;font-size:38px}
 @keyframes wipe{from{width:0}to{width:100%}}@keyframes fi{from{opacity:0}to{opacity:1}}
@@ -106,7 +106,9 @@ td,th{text-align:left;font-weight:500}
 .hidefg .fg{display:none}
 .hidebg .bg,.hidebg .mast,.hidebg .foot,.hidebg .art{display:none}
 """
-LOGO = '<svg class="logo" viewBox="0 0 100 100"><rect x="2" y="2" width="96" height="96" rx="14" fill="#ff6b3d"/><rect x="22" y="52" width="13" height="26" fill="#070c18"/><rect x="43.5" y="38" width="13" height="40" fill="#070c18"/><rect x="65" y="22" width="13" height="56" fill="#070c18"/></svg>'
+_LG = "data:image/png;base64," + base64.b64encode(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "logo.png"), "rb").read()).decode()   # the channel's profile picture
+def logo(crop=0, cls="logo"): return f'<svg class="{cls}" viewBox="0 0 100 100"><clipPath id="lg{crop}"><rect width="100" height="100" rx="16"/></clipPath><image href="{_LG}" x="{-crop}" y="{-crop}" width="{100+2*crop}" height="{100+2*crop}" clip-path="url(#lg{crop})"/></svg>'
+LOGO = logo(18)
 def cc(x): return UPC if x >= 0 else DNC
 def arrow(x): return "▲" if x >= 0 else "▼"
 def move(x, n=2): return f'<span style="color:{cc(x)}">{arrow(x)} {abs(x):.{n}f}%</span>'
@@ -173,7 +175,7 @@ def build_scenes():
         def add(html, ch, box=None, first=True, last=True, nar=None): seg.append(dict(html=html, nar=nar or s["narration"], ch=ch, box=box, first=first, last=last))
         if t == "intro":
             ag = s.get("agenda") or ["주가와 거래량", f"주요 뉴스 {total}건", "심층 분석", "향후 일정"]; box = (960, 170, 888, 800)
-            add(page(f'<div class="it"><div class="a">{"주간" if WEEKLY else "오늘의"}<br>앤트로픽(ANT)<br>뉴스</div><div class="d">{E(C["date_long"])}</div><ol>' + "".join(f"<li><i>{i+1}</i>{E(a)}</li>" for i, a in enumerate(ag[:4])) + '</ol></div>',
+            add(page(f'<div class="it"><div class="lk">{logo(6, "big")}<div class="a">{"주간" if WEEKLY else "오늘의"}<br>앤트로픽(ANT)<br>뉴스</div></div><div class="d">{E(C["date_long"])}</div><ol>' + "".join(f"<li><i>{i+1}</i>{E(a)}</li>" for i, a in enumerate(ag[:4])) + '</ol></div>',
                 chart(L, long_title, box[2], box[3], max(1, round(len(L) / 6)), marks=False), box), "시작", box)
         elif t == "market":
             box = (840, 318, 1008, 670); hl = (f"${last[1]:.2f}" if last[1] else "미확인") + " / " + (f"${last[2]:.2f}" if last[2] else "미확인"); df = MK["close"] - MK["H"][-2][3]
@@ -211,7 +213,7 @@ def build_scenes():
             rows = "".join(f"<tr><td>{E(a)}</td><td>{E(b)}</td><td>{E(c)}</td></tr>" for a, b, c in s["items"][:8])
             add(page(hd("자료 출처", "이번 브리핑의 근거 자료") + f'<div class="src"><table>{rows}</table></div>'), "출처")
         elif t == "cta":
-            add(page('<div class="ct"><div class="a">구독과 알림 설정으로<br>매일 아침 받아보세요</div><p>앤트로픽 주가와 공시, 경쟁사 동향을 정리해 전해드립니다.</p><table><tr><td>월요일 ~ 토요일</td><td>데일리 브리핑: 전일 주가와 거래량, 주요 뉴스</td></tr><tr><td>일요일</td><td>주간 브리핑: 한 주의 흐름과 심층 분석</td></tr></table></div>'), "마무리")
+            add(page(f'<div class="ct">{logo(6, "big")}<div class="a">구독과 알림 설정으로<br>매일 아침 받아보세요</div><p>앤트로픽 주가와 공시, 경쟁사 동향을 정리해 전해드립니다.</p><table><tr><td>월요일 ~ 토요일</td><td>데일리 브리핑: 전일 주가와 거래량, 주요 뉴스</td></tr><tr><td>일요일</td><td>주간 브리핑: 한 주의 흐름과 심층 분석</td></tr></table></div>'), "마무리")
         else: raise SystemExit(f"unknown scene type {t}")
     return seg
 
@@ -259,30 +261,38 @@ def check_film(seg):
         t += d
     return bad
 
+_W = {}
+def _voice(job):
+    """One worker: speaks one line, checks it, returns (seconds, problems)."""
+    import numpy as np, soundfile as sf
+    i, x, sid, speed = job; bad = []; raw = os.path.join(WORK, f"raw{i}.wav")
+    kept = os.path.join(CACHE, "tts-checked", hashlib.md5(f"{sid}|{speed}|{x}".encode()).hexdigest() + ".wav"); os.makedirs(os.path.dirname(kept), exist_ok=True)
+    if os.path.exists(kept): a, sr = sf.read(kept, dtype="float32")
+    else:
+        if not _W:
+            import sherpa_onnx as so
+            sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from narration import Ear
+            d = _glob.glob(os.path.join(CACHE, "sherpa-onnx-supertonic-3*", ""))[0]
+            m = so.OfflineTtsSupertonicModelConfig(duration_predictor=d+"duration_predictor.int8.onnx", text_encoder=d+"text_encoder.int8.onnx", vector_estimator=d+"vector_estimator.int8.onnx",
+                vocoder=d+"vocoder.int8.onnx", tts_json=d+"tts.json", unicode_indexer=d+"unicode_indexer.bin", voice_style=d+"voice.bin")
+            _W.update(t=so.OfflineTts(so.OfflineTtsConfig(model=so.OfflineTtsModelConfig(supertonic=m, num_threads=1))), ear=Ear(CACHE, 1))
+        parts = _say(_W["t"], _W["ear"], x, sid, speed, bad); a, sr = np.concatenate(parts[:-1]), _W["t"].sample_rate
+        if not bad: sf.write(kept + ".tmp.wav", a, sr); os.replace(kept + ".tmp.wav", kept)   # only checked speech is kept
+    sf.write(raw, a, sr)
+    eq = "highpass=f=80,equalizer=f=250:t=q:w=1.2:g=-2,equalizer=f=3200:t=q:w=1.0:g=3,acompressor=threshold=-20dB:ratio=3.5:attack=5:release=80:makeup=2,loudnorm=I=-17:TP=-2"
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", raw, "-af", eq, "-ar", "44100", os.path.join(WORK, f"n{i}.wav")], check=True)
+    return len(a) / sr, bad
+
 def tts(lines):
     """Supertonic 3 (on-device). Two anchors take turns, line by line: sid 1 (F2, female) opens, sid 5 (M1, male) follows.
-    ANT_VOICES="sid:speed,sid:speed" changes them."""
-    import numpy as np, soundfile as sf, sherpa_onnx as so
-    d = _glob.glob(os.path.join(CACHE, "sherpa-onnx-supertonic-3*", ""))[0]
-    m = so.OfflineTtsSupertonicModelConfig(duration_predictor=d+"duration_predictor.int8.onnx", text_encoder=d+"text_encoder.int8.onnx", vector_estimator=d+"vector_estimator.int8.onnx",
-        vocoder=d+"vocoder.int8.onnx", tts_json=d+"tts.json", unicode_indexer=d+"unicode_indexer.bin", voice_style=d+"voice.bin")
-    make = lambda: so.OfflineTts(so.OfflineTtsConfig(model=so.OfflineTtsModelConfig(supertonic=m, num_threads=4)))
-    eq = "highpass=f=80,equalizer=f=250:t=q:w=1.2:g=-2,equalizer=f=3200:t=q:w=1.0:g=3,acompressor=threshold=-20dB:ratio=3.5:attack=5:release=80:makeup=2,loudnorm=I=-17:TP=-2"
+    ANT_VOICES="sid:speed,sid:speed" changes them. Lines are spoken in parallel, longest first."""
+    from concurrent.futures import ProcessPoolExecutor
     anchors = [(int(v.split(":")[0]), float(v.split(":")[1])) for v in os.environ.get("ANT_VOICES", "1:1.35,5:1.4").split(",")]
-    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from narration import Ear
-    durs = []; t = ear = None; bad = []
-    for i, x in enumerate(lines):
-        sid, speed = anchors[i % len(anchors)]; raw = os.path.join(WORK, f"raw{i}.wav")
-        kept = os.path.join(CACHE, "tts-checked", hashlib.md5(f"{sid}|{speed}|{x}".encode()).hexdigest() + ".wav"); os.makedirs(os.path.dirname(kept), exist_ok=True)
-        if os.path.exists(kept): a, sr = sf.read(kept, dtype="float32")
-        else:
-            t = t or make(); ear = ear or Ear(CACHE); n = len(bad); parts = _say(t, ear, x, sid, speed, bad); a, sr = np.concatenate(parts[:-1]), t.sample_rate
-            if len(bad) == n: sf.write(kept + ".tmp.wav", a, sr); os.replace(kept + ".tmp.wav", kept)   # only checked speech is kept
-        sf.write(raw, a, sr)
-        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", raw, "-af", eq, "-ar", "44100", os.path.join(WORK, f"n{i}.wav")], check=True)
-        durs.append(len(a) / sr)
+    jobs = sorted([(i, x, *anchors[i % len(anchors)]) for i, x in enumerate(lines)], key=lambda j: -len(j[1]))
+    with ProcessPoolExecutor(min(4, os.cpu_count() or 2)) as ex: got = {j[0]: g for j, g in zip(jobs, ex.map(_voice, jobs))}
+    bad = [b for i in sorted(got) for b in got[i][1]]
     if bad: sys.exit("VOICE CHECK FAILED. Reword these sentences in the content file and build again:\n" + "\n".join(bad))
-    return durs
+    return [got[i][0] for i in range(len(lines))]
 
 ANIM = 2.6  # seconds of chart animation; the last frame then holds
 def _shoot(html, i, box, dur):
