@@ -3,7 +3,12 @@
 1. `bash setup.sh` prints `SETUP OK`.
 2. `P=~/.cache/ant-news-ko/venv/bin/python`
 3. `$P make_video.py --stats content.json` prints the price change, high, low and volume for 1 week, 1 month and 1 year (or since listing). Use these figures in the narration. Do not work them out by hand.
-4. `$P make_video.py content.json outdir` builds `video.mp4`, `thumb.png`, `info.json` (duration, chapter lines) and one `check_sceneN.jpg` per segment. It prints `OK` at the end. A 4-minute video takes about 5 minutes, so run it in the background.
+4. `$P make_video.py content.json outdir` builds `video.mp4`, `thumb.png`, `info.json` (duration, chapter lines, YouTube hashtags and tags) and one `check_sceneN.jpg` per segment. It prints `OK` at the end. A 4-minute video takes about 5 minutes, so run it in the background.
+
+## YouTube tags (asked for by the owner on 2026-12-30, daily and weekly)
+The owner chose this list after the task text was written, so use it instead of the hashtags and tags listed there.
+- Last line of the description: the `hashtags` line from `info.json`, exactly as it is. YouTube shows the first three above the title, so keep the order.
+- `tags` of the upload: the `tags` list from `info.json`, plus at most 3 names from that day's stories (e.g. `제미나이`). Nothing that is not in the video, and under 450 characters in total.
 
 ## Deadline: the daily must be on YouTube before 7:00 Korean time (the owner listens on the way to work)
 The run starts at 6:05, five minutes after the US close in winter (6:00 Korean time; 5:00 in US summer time). Plan: run `setup.sh` in the background while you search; collect the news first (done by 6:22); read the closing price and volume last, just before writing the content (by 6:27), because price pages lag behind the close, and check that the date on the page is the session that has just ended; start the build by 6:32; upload by 6:45. If only the final volume is not settled yet, use the latest dated figure and say `잠정`. If the first price page still shows the day before, try the other sources and wait up to 5 minutes before you use SAFE MODE. Do not cut the checks to save time: a correct video at 7:10 is better than a wrong one at 6:50.

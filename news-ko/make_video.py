@@ -375,5 +375,8 @@ if __name__ == "__main__":
     for d, x in zip(durs, seg):
         if x["ch"]: marks.append(f"{int(t)//60:02d}:{int(t)%60:02d} {x['ch']}")
         t += d
-    json.dump({"duration": round(sum(durs), 1), "chapters": marks}, open(os.path.join(OUTDIR, "info.json"), "w"), ensure_ascii=False, indent=1)
+    # the owner's choice for YouTube (2026-12-30); copy both into the upload as they are, see README "YouTube tags"
+    tags = "앤트로픽,앤트로픽 주가,Anthropic,ANT,클로드,Claude,AI,인공지능,AI 뉴스,엔비디아,NVIDIA,GPT,챗GPT,오픈AI,나스닥,NASDAQ,미국주식,주식,경제,경제뉴스".split(",")
+    hashtags = "#앤트로픽 #미국주식 #나스닥 #클로드 #엔비디아 #GPT #AI #경제 #주식 #ANT"
+    json.dump({"duration": round(sum(durs), 1), "chapters": marks, "hashtags": hashtags, "tags": tags}, open(os.path.join(OUTDIR, "info.json"), "w"), ensure_ascii=False, indent=1)
     print("OK", os.path.join(OUTDIR, "video.mp4"), round(sum(durs), 1), marks)
