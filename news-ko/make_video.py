@@ -61,7 +61,7 @@ html,body{width:1920px;height:1080px;background:transparent;font-family:'Pretend
 .fg{position:absolute;inset:0}
 .hd{position:absolute;left:72px;right:72px;top:142px}
 .hd .l{font-size:32px;font-weight:700;color:#ff6b3d}
-.hd .t{font-size:70px;font-weight:800;letter-spacing:-.02em;line-height:1.18;margin-top:4px}
+.hd .t{color:#ffe14d;font-size:70px;font-weight:800;letter-spacing:-.02em;line-height:1.18;margin-top:4px}
 .hd .t small{font-size:34px;font-weight:500;color:#93a1bd;letter-spacing:0;margin-left:20px}
 table{border-collapse:collapse;width:100%}
 td,th{text-align:left;font-weight:500}
@@ -222,15 +222,42 @@ def _chunks(text, n=110):
         else: out[-1] = (out[-1] + " " + x).strip()
     return out
 
-def _say(t, x, sid, speed):
+def _take(t, c, sid, speed, steps):
     import numpy as np, sherpa_onnx as so
-    parts = []
-    for c in _chunks(x):
-        g = so.GenerationConfig(); g.sid = sid; g.speed = speed; g.num_steps = 24; g.extra = {"lang": "ko"}
-        o = t.generate(c, g); sr = o.sample_rate; w = np.array(o.samples, dtype=np.float32)
-        k = np.where(np.abs(w) > 0.01)[0]; w = w[max(0, k[0] - int(.03*sr)): k[-1] + int(.08*sr)] if len(k) else w
-        parts += [w, np.zeros(int(.24 * sr), dtype=np.float32)]
+    g = so.GenerationConfig(); g.sid = sid; g.speed = speed; g.num_steps = steps; g.extra = {"lang": "ko"}
+    o = t.generate(c, g); sr = o.sample_rate; w = np.array(o.samples, dtype=np.float32)
+    k = np.where(np.abs(w) > 0.01)[0]; return w[max(0, k[0] - int(.03*sr)): k[-1] + int(.08*sr)] if len(k) else w
+
+def _say(t, ear, x, sid, speed, bad):
+    """Speaks x piece by piece. Each take is transcribed; a take that drops or slurs words is spoken again and the clearest one is kept."""
+    import numpy as np
+    from narration import judge
+    parts = []; sr = t.sample_rate; gap = np.zeros(int(.24 * sr), dtype=np.float32); todo = _chunks(x)
+    while todo:
+        c = todo.pop(0); best = None
+        for f, steps in ((1, 24), (1, 32), (.95, 24), (.9, 32), (.95, 40), (.85, 24)):
+            w = _take(t, c, sid, speed * f, steps); h = ear(w, sr); sc, why = judge(c, h, len(w) / sr)
+            if best is None or (not why, sc) > (not best[2], best[1]): best = (w, sc, why, h)
+            if not why and sc >= .8: break
+        if best[2]:
+            two = [y for y in re.split(r"(?<=[.!?])\s+", c) if y]
+            if len(two) > 1: todo = two + todo; continue
+            bad.append(f"{best[2]}: script \"{c}\" / heard \"{best[3]}\"")
+        print(f"voice {best[1]:.2f} {best[2] or 'ok'} | {c[:28]}", flush=True)
+        parts += [best[0], gap]
     return parts
+
+def check_film(seg):
+    """Listens to the end of every segment in the finished video, so a cut-off sentence cannot be published."""
+    import numpy as np, soundfile as sf
+    from narration import Ear, ending
+    wav = os.path.join(WORK, "film.wav"); subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", os.path.join(OUTDIR, "video.mp4"), "-vn", "-ac", "1", "-ar", "16000", wav], check=True)
+    a, sr = sf.read(wav, dtype="float32"); ear = Ear(CACHE); t = 0.0; bad = []
+    for d, x in seg:
+        end = int((t + d) * sr); h = ear(a[max(int(t * sr), end - int(8 * sr)): end], sr); k = ending(x["nar"], h)
+        if k < .6: bad.append(f"{int(t+d)//60:02d}:{int(t+d)%60:02d} script \"{x['nar'][-28:]}\" / heard \"{h[-40:]}\"")
+        t += d
+    return bad
 
 def tts(lines):
     """Supertonic 3 (on-device). Two anchors take turns, line by line: sid 1 (F2, female) opens, sid 5 (M1, male) follows.
@@ -242,15 +269,19 @@ def tts(lines):
     make = lambda: so.OfflineTts(so.OfflineTtsConfig(model=so.OfflineTtsModelConfig(supertonic=m, num_threads=4)))
     eq = "highpass=f=80,equalizer=f=250:t=q:w=1.2:g=-2,equalizer=f=3200:t=q:w=1.0:g=3,acompressor=threshold=-20dB:ratio=3.5:attack=5:release=80:makeup=2,loudnorm=I=-17:TP=-2"
     anchors = [(int(v.split(":")[0]), float(v.split(":")[1])) for v in os.environ.get("ANT_VOICES", "1:1.35,5:1.4").split(",")]
-    durs = []; t = None
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from narration import Ear
+    durs = []; t = ear = None; bad = []
     for i, x in enumerate(lines):
-        parts = []; sid, speed = anchors[i % len(anchors)]; raw = os.path.join(WORK, f"raw{i}.wav")
-        kept = os.path.join(CACHE, "tts", hashlib.md5(f"{sid}|{speed}|{x}".encode()).hexdigest() + ".wav"); os.makedirs(os.path.dirname(kept), exist_ok=True)
-        if not os.path.exists(kept):
-            t = t or make(); parts = _say(t, x, sid, speed); sf.write(kept + ".tmp.wav", np.concatenate(parts[:-1]), t.sample_rate); os.replace(kept + ".tmp.wav", kept)
-        a, sr = sf.read(kept, dtype="float32"); sf.write(raw, a, sr)
+        sid, speed = anchors[i % len(anchors)]; raw = os.path.join(WORK, f"raw{i}.wav")
+        kept = os.path.join(CACHE, "tts-checked", hashlib.md5(f"{sid}|{speed}|{x}".encode()).hexdigest() + ".wav"); os.makedirs(os.path.dirname(kept), exist_ok=True)
+        if os.path.exists(kept): a, sr = sf.read(kept, dtype="float32")
+        else:
+            t = t or make(); ear = ear or Ear(CACHE); n = len(bad); parts = _say(t, ear, x, sid, speed, bad); a, sr = np.concatenate(parts[:-1]), t.sample_rate
+            if len(bad) == n: sf.write(kept + ".tmp.wav", a, sr); os.replace(kept + ".tmp.wav", kept)   # only checked speech is kept
+        sf.write(raw, a, sr)
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", raw, "-af", eq, "-ar", "44100", os.path.join(WORK, f"n{i}.wav")], check=True)
         durs.append(len(a) / sr)
+    if bad: sys.exit("VOICE CHECK FAILED. Reword these sentences in the content file and build again:\n" + "\n".join(bad))
     return durs
 
 ANIM = 2.6  # seconds of chart animation; the last frame then holds
@@ -327,6 +358,9 @@ if __name__ == "__main__":
     print("speech", round(sum(adur), 1), [round(x, 1) for x in adur], flush=True)
     durs = [round((a + (1.3 if x["first"] and x["last"] else .85 if x["first"] or x["last"] else .5)) * FPS) / FPS for a, x in zip(adur, seg)]
     shots_and_film(seg, durs); render(durs, seg); thumbnail()
+    cut = check_film(list(zip(durs, seg)))
+    if cut: sys.exit("FILM CHECK FAILED, speech is cut off at:\n" + "\n".join(cut))
+    print("VOICE CHECK OK: every sentence is spoken to its end")
     marks = []; t = 0.0
     for d, x in zip(durs, seg):
         if x["ch"]: marks.append(f"{int(t)//60:02d}:{int(t)%60:02d} {x['ch']}")

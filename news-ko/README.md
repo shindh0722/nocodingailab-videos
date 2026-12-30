@@ -3,7 +3,7 @@
 1. `bash setup.sh` prints `SETUP OK`.
 2. `P=~/.cache/ant-news-ko/venv/bin/python`
 3. `$P make_video.py --stats content.json` prints the price change, high, low and volume for 1 week, 1 month and 1 year (or since listing). Use these figures in the narration. Do not work them out by hand.
-4. `$P make_video.py content.json outdir` builds `video.mp4`, `thumb.png`, `info.json` (duration, chapter lines) and one `check_sceneN.jpg` per segment. It prints `OK` at the end. A 4-minute video takes about 6 minutes, so run it in the background.
+4. `$P make_video.py content.json outdir` builds `video.mp4`, `thumb.png`, `info.json` (duration, chapter lines) and one `check_sceneN.jpg` per segment. It prints `OK` at the end. A 4-minute video takes about 8 to 10 minutes, so run it in the background.
 
 `content.json` follows `example_content.json`.
 
@@ -33,6 +33,7 @@ Check these on every run, on top of the topics in the task. Give each at least o
 Report news on them when there is any: a headline, or a story if it is one of the biggest items. If nothing is new, leave them out. Do not repeat an old story as new, and put the date of the fact on screen. When the effect on ANT is your analysis and not a reported fact, begin `why` with `(분석)` and say `분석이 가능합니다` or similar. Say whose figure a benchmark or cost claim is.
 
 ## Narration
+- **Voice check, built in.** The speech model sometimes drops the end of a sentence. The build transcribes every spoken piece, compares it with the script and speaks it again when words are missing, then listens to the end of each segment in the finished video. It must print `VOICE CHECK OK`. On `VOICE CHECK FAILED` or `FILM CHECK FAILED` it stops: reword the sentences it names (longer, simpler sentences work best; avoid a very short last sentence) and build again. Never publish a video without `VOICE CHECK OK`.
 - Hangul only: the build stops on digits, Latin letters, `$` or `%`. Write 쩜 for a decimal point (`이쩜오 퍼센트`), `오픈 에이아이`, `최고경영자`.
 - Two anchors take turns segment by segment (each board item is a segment), so each text must stand alone.
 - No photos or logos of real people or companies.
