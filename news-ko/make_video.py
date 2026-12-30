@@ -186,7 +186,7 @@ def build_scenes():
             sys.path.insert(0, HERE); from usmarket import screens
             one, two = screens(s, d, MK["chg"], UPC, DNC); nar = s["narration"]; assert len(nar) == 2, "usmarket narration is [indices, sectors]"
             add(page(hd("미국 증시", "뉴욕 증시 마감", asof) + one, src=src, idx="1 / 2"), "미국 증시 마감", None, True, True, nar[0])
-            add(page(hd("미국 증시", "앤트로픽 관련 섹터", "반도체는 필라델피아 지수, 나머지는 대표 종목 평균") + two, src=src, idx="2 / 2"), "관련 섹터", None, True, True, nar[1])
+            add(page(hd("미국 증시", "주요 섹터", "반도체·바이오는 대표 지수, 나머지는 종목 평균" + (" (*마감 직전 시세)" if s.get("near_close") else "")) + two, src=src, idx="2 / 2"), "주요 섹터", None, True, True, nar[1])
         elif t == "periods":
             box = (1010, 318, 838, 670)
             rows = "".join(f'<tr><td>{p["name"]}<small>{p["basis"]}</small></td><td>{move(p["chg"],1)}</td><td>{p["high"]:.2f}<small>최저 {p["low"]:.2f}</small></td><td>{hangul_vol(p["vol"])[:-2]}</td></tr>' for p in MK["P"])
