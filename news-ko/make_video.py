@@ -306,7 +306,7 @@ THUMB_DESIGN = 2
 def thumbnail():
     """Cover, the owner's own spec: large date, percent change, share price line, 2 or 3 headlines. Designs are in cover.py."""
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from cover import cover, FIT
-    lab, val = C.get("thumb_change") or ["전일 대비", pct(MK["chg"], 2 if abs(MK["chg"]) < 9.995 else 1)]
+    lab, val = C.get("thumb_change") or [f"{MK['day'].day}일 미국장 마감, 전일 대비", pct(MK["chg"], 2 if abs(MK["chg"]) < 9.995 else 1)]
     d = TODAY; wd = "월화수목금토일"[d.weekday()]; wk = C.get("thumb_week")   # weekly: [month, week number]
     date, chip, big = (f"{wk[0]}월 {wk[1]}주차", "주간", [f"{wk[0]}월", wk[1], "주차"]) if wk else (f"{d.month}월 {d.day}일", wd, [f"{d.month}월", d.day, f"{wd}요일"])
     html = cover(C.get("thumb_design", THUMB_DESIGN), MK["H"][-22:], str(val), lab, date, chip, big, f'${MK["close"]:.2f}', LOGO, NAME, [E(x) for x in (C.get("thumb_items") or [C["thumb_hook"]])[:3]])
