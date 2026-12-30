@@ -304,9 +304,10 @@ def render(durs, seg):
 
 def thumbnail():
     """Cover: date with weekday, change from the previous close, and the day's main headlines (the owner's own spec)."""
-    light = C.get("thumb_theme") == "light"; bg, fg, mu, ln = ("#f4f6fa", "#0a0f1c", "#55627c", "#cfd6e4") if light else ("#0a1020", "#ffffff", "#c9d3e6", "#26344f")
     lab, val = (C["thumb_change"] if C.get("thumb_change") else ["ANT 전일 대비", pct(MK["chg"], 2 if abs(MK["chg"]) < 9.995 else 1)])
-    up = not str(val).startswith("-"); col = ("#e02f40" if up else "#1f6bff") if light else (UPC if up else DNC); acc = "#e8481c" if light else "#ff7a4d"
+    up = not str(val).startswith("-")   # the whole background shows the direction: red is up, blue is down
+    bg = "linear-gradient(135deg,#d3202f 0%,#8f0f1e 100%)" if up else "linear-gradient(135deg,#1c5fe0 0%,#0c2f86 100%)"
+    fg, mu, ln, col, acc = "#ffffff", "#ffe3e3" if up else "#dbe7ff", "#ffffff59", "#ffffff", "#ffe34d"
     rows = MK["H"][-30:]; v = [x[3] for x in rows]; lo, hi = min(v), max(v); w, h = 560, 270
     P = [((w - 40) * i / (len(v) - 1), h - 30 - (a - lo) / (hi - lo) * (h - 70)) for i, a in enumerate(v)]; l = " ".join(f"{x:.0f},{y:.0f}" for x, y in P)
     items = [str(x) for x in C.get("thumb_items") or [C["thumb_hook"]]][:3]; fs = min([88] + [int(1130 / (sum(.92 if ord(c) > 0x2000 else .5 for c in x))) for x in items])
@@ -320,7 +321,7 @@ body{{width:1280px;height:720px;overflow:hidden;position:relative;font-family:'P
 .v{{position:absolute;left:44px;top:136px}}.v small{{display:block;font-size:46px;font-weight:800;color:{mu};line-height:1.15}}.v b{{display:block;font-size:164px;font-weight:900;letter-spacing:-.05em;line-height:1.02;color:{col}}}
 .c{{position:absolute;right:0;top:96px}}.l{{position:absolute;left:44px;right:44px;top:374px;border-top:4px solid {ln};padding-top:12px}}
 .l p{{height:106px;display:flex;align-items:center;font-size:{fs}px;font-weight:900;letter-spacing:-.045em}}.l i{{width:14px;height:60px;border-radius:4px;background:currentColor;margin-right:24px}}</style></head><body>
-<svg class="c" width="{w}" height="{h}" viewBox="0 0 {w} {h}"><polygon points="0,{h} {l} {w-40},{h}" fill="{col}" fill-opacity=".15"/><polyline points="{l}" fill="none" stroke="{col}" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/><circle cx="{P[-1][0]:.0f}" cy="{P[-1][1]:.0f}" r="15" fill="#fff" stroke="{col}" stroke-width="8"/></svg>
+<svg class="c" width="{w}" height="{h}" viewBox="0 0 {w} {h}"><polygon points="0,{h} {l} {w-40},{h}" fill="{col}" fill-opacity=".15"/><polyline points="{l}" fill="none" stroke="{col}" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/><circle cx="{P[-1][0]:.0f}" cy="{P[-1][1]:.0f}" r="15" fill="#fff" stroke="{"#8f0f1e" if up else "#0c2f86"}" stroke-width="8"/></svg>
 <div class="m">{LOGO}{NAME}</div><div class="d">{E(date)}</div><div class="v"><small>{E(lab)}</small><b>{E(val)}</b></div><div class="l">{li}</div></body></html>"""
     with sync_playwright() as p:
         b = p.chromium.launch(**BROWSER); pg = b.new_page(viewport={"width": 1280, "height": 720}); pg.set_content(html); pg.wait_for_timeout(300)
