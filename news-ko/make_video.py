@@ -355,7 +355,30 @@ def thumbnail():
         b = p.chromium.launch(**BROWSER); pg = b.new_page(viewport={"width": 1280, "height": 720}); pg.set_content(html); pg.wait_for_timeout(300); pg.evaluate(FIT)
         pg.screenshot(path=os.path.join(OUTDIR, "thumb.png")); b.close()
 
+# the owner's choice for YouTube (2026-12-30); copy both into the upload as they are, see README "YouTube tags"
+TAGS = "앤트로픽,앤트로픽 주가,Anthropic,ANT,클로드,Claude,AI,인공지능,AI 뉴스,엔비디아,NVIDIA,GPT,챗GPT,오픈AI,나스닥,NASDAQ,미국주식,주식,경제,경제뉴스".split(",")
+HASHTAGS = "#앤트로픽 #미국주식 #나스닥 #클로드 #엔비디아 #GPT #AI #경제 #주식 #ANT"
+
+def postcard():
+    """post.png and post.txt: the daily summary the owner puts in the channel's posts tab. See README "Channel post"."""
+    sys.path.insert(0, HERE); from postcard import card, caption; from cover import FIT
+    d = TODAY; wd = "월화수목금토일"[d.weekday()]; lab = f"{MK['day'].day}일 미국장 마감"; val = pct(MK["chg"], 2 if abs(MK["chg"]) < 9.995 else 1)
+    news = (C.get("post_items") or [x["text"] for s in C["scenes"] if s["type"] == "board" for x in s["items"]])[:5]
+    ev = []
+    for s in C["scenes"]:
+        for x in s.get("events", []) if s["type"] == "calendar" else []:
+            if x["date"] and x["title"] and x["kind"] not in ("deriv", "holiday"):
+                q = _dt.date.fromisoformat(x["date"]); n = (q - d).days
+                if n >= 0: ev.append((f"{q.month}월 {q.day}일", x["title"], f"D-{n}" if n else "D-DAY"))
+    ev = ev[:2]
+    html = card(MK["H"][-22:], val, MK["close"], lab, [f"{d.month}월", d.day, f"{wd}요일"], [(p["name"], p["chg"]) for p in MK["P"]], [E(x) for x in news], [(a, E(t), b) for a, t, b in ev], LOGO.replace("<svg ", '<svg width="40" height="40" '), NAME)
+    with sync_playwright() as p:
+        b = p.chromium.launch(**BROWSER); pg = b.new_page(viewport={"width": 1080, "height": 1080}, device_scale_factor=2); pg.set_content(html); pg.wait_for_timeout(300); pg.evaluate(FIT)
+        pg.screenshot(path=os.path.join(OUTDIR, "post.png")); b.close()
+    open(os.path.join(OUTDIR, "post.txt"), "w").write(caption(f"{d.month}월 {d.day}일", wd, MK["close"], val, lab, news, ev, HASHTAGS))
+
 if __name__ == "__main__":
+    if "--post" in sys.argv: postcard(); print("POST OK"); sys.exit()
     if "--thumb" in sys.argv: os.makedirs(OUTDIR, exist_ok=True); thumbnail(); sys.exit()
     if STATS:
         print(f'{MK["day"]} close {MK["close"]:.2f} change {pct(MK["chg"])} volume {hangul_vol(MK["vol"])} vs 1-month average {MK["vol_vs"]:+.0f}%')
@@ -375,8 +398,8 @@ if __name__ == "__main__":
     for d, x in zip(durs, seg):
         if x["ch"]: marks.append(f"{int(t)//60:02d}:{int(t)%60:02d} {x['ch']}")
         t += d
-    # the owner's choice for YouTube (2026-12-30); copy both into the upload as they are, see README "YouTube tags"
-    tags = "앤트로픽,앤트로픽 주가,Anthropic,ANT,클로드,Claude,AI,인공지능,AI 뉴스,엔비디아,NVIDIA,GPT,챗GPT,오픈AI,나스닥,NASDAQ,미국주식,주식,경제,경제뉴스".split(",")
-    hashtags = "#앤트로픽 #미국주식 #나스닥 #클로드 #엔비디아 #GPT #AI #경제 #주식 #ANT"
-    json.dump({"duration": round(sum(durs), 1), "chapters": marks, "hashtags": hashtags, "tags": tags}, open(os.path.join(OUTDIR, "info.json"), "w"), ensure_ascii=False, indent=1)
+    json.dump({"duration": round(sum(durs), 1), "chapters": marks, "hashtags": HASHTAGS, "tags": TAGS}, open(os.path.join(OUTDIR, "info.json"), "w"), ensure_ascii=False, indent=1)
+    if not WEEKLY:
+        try: postcard(); print("POST OK")
+        except Exception as e: print("POST IMAGE FAILED, the video is fine:", repr(e)[:300])   # never holds up the video
     print("OK", os.path.join(OUTDIR, "video.mp4"), round(sum(durs), 1), marks)
