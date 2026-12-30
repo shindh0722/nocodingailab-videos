@@ -182,6 +182,11 @@ def build_scenes():
             rows = [("거래량", hangul_vol(MK["vol"])), ("1개월 평균 대비", f'{MK["vol_vs"]:+.0f}%')] + ([("장중 고가 / 저가", hl)] if last[1] and last[2] else []) + [(b, a) for a, b in s.get("chips", [])[:2]]
             add(page(hd("오늘의 주가", "ANT 마감 시황", asof) + f'<div class="kf"><div class="px">${MK["close"]:.2f}</div><div class="ch" style="color:{cc(df)}">{arrow(df)} {abs(df):.2f} ({MK["chg"]:+.2f}%)</div><table>' + "".join(f"<tr><td>{E(a)}</td><td>{E(b)}</td></tr>" for a, b in rows[:4]) + f'</table><p style="font-size:33px;line-height:1.5;color:#c9d3e6;border-top:2px solid {LN};padding-top:18px">{E(s.get("note",""))}</p></div>',
                 chart(MK["H"][-8:], "최근 8거래일 종가와 거래량", box[2], box[3], 1), box, src), "주가와 거래량", box)
+        elif t == "usmarket":
+            sys.path.insert(0, HERE); from usmarket import screens
+            one, two = screens(s, d, MK["chg"], UPC, DNC); nar = s["narration"]; assert len(nar) == 2, "usmarket narration is [indices, sectors]"
+            add(page(hd("미국 증시", "뉴욕 증시 마감", asof) + one, src=src, idx="1 / 2"), "미국 증시 마감", None, True, True, nar[0])
+            add(page(hd("미국 증시", "앤트로픽 관련 섹터", "반도체는 필라델피아 지수, 나머지는 대표 종목 평균") + two, src=src, idx="2 / 2"), "관련 섹터", None, True, True, nar[1])
         elif t == "periods":
             box = (1010, 318, 838, 670)
             rows = "".join(f'<tr><td>{p["name"]}<small>{p["basis"]}</small></td><td>{move(p["chg"],1)}</td><td>{p["high"]:.2f}<small>최저 {p["low"]:.2f}</small></td><td>{hangul_vol(p["vol"])[:-2]}</td></tr>' for p in MK["P"])
@@ -382,6 +387,10 @@ if __name__ == "__main__":
     if "--thumb" in sys.argv: os.makedirs(OUTDIR, exist_ok=True); thumbnail(); sys.exit()
     if STATS:
         print(f'{MK["day"]} close {MK["close"]:.2f} change {pct(MK["chg"])} volume {hangul_vol(MK["vol"])} vs 1-month average {MK["vol_vs"]:+.0f}%')
+        for x in C["scenes"]:
+            if x["type"] == "usmarket":
+                sys.path.insert(0, HERE); from usmarket import sectors
+                print("sectors", [(n, round(v, 1)) for n, _, _, v in sectors(x)])
         for p in MK["P"]: print(f'{p["name"]} ({p["basis"]} {p["base"]:.2f}, {p["days"]} sessions): {pct(p["chg"],1)} high {p["high"]:.2f} low {p["low"]:.2f} average volume {hangul_vol(p["vol"])}')
         print("last closes", [(str(x[0]), x[3]) for x in MK["H"][-8:]]); sys.exit()
     seg = build_scenes()
