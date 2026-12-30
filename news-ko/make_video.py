@@ -307,17 +307,17 @@ def thumbnail():
     lab, val = (C["thumb_change"] if C.get("thumb_change") else ["ANT 전일 대비", pct(MK["chg"], 2 if abs(MK["chg"]) < 9.995 else 1)])
     up = not str(val).startswith("-")   # the whole background shows the direction: red is up, blue is down
     bg = "linear-gradient(135deg,#d3202f 0%,#8f0f1e 100%)" if up else "linear-gradient(135deg,#1c5fe0 0%,#0c2f86 100%)"
-    fg, mu, ln, col, acc = "#ffffff", "#ffe3e3" if up else "#dbe7ff", "#ffffff59", "#ffffff", "#ffe34d"
+    mu, acc = ("#ffe3e3", "#d3202f") if up else ("#dbe7ff", "#1c5fe0")
     items = [str(x) for x in C.get("thumb_items") or [C["thumb_hook"]]][:3]; fs = min([88] + [int(1130 / (sum(.92 if ord(c) > 0x2000 else .5 for c in x))) for x in items])
     d = MK["day"] if "date_foot" not in C else TODAY
     date = C.get("thumb_date_text") or f"{d.month}월 {d.day}일 ({'월화수목금토일'[d.weekday()]})"
-    li = "".join(f'<p style="color:{acc if n == 0 else fg}"><i></i>{E(x)}</p>' for n, x in enumerate(items))
+    li = "".join(f'<p style="color:{acc if n == 0 else "#0a0f1c"}"><i></i>{E(x)}</p>' for n, x in enumerate(items))
     html = f"""<html><head><meta charset="utf-8"><style>*{{margin:0;padding:0;box-sizing:border-box}}
-body{{width:1280px;height:720px;overflow:hidden;position:relative;font-family:'Pretendard';color:{fg};background:{bg};font-variant-numeric:tabular-nums;white-space:nowrap}}
+body{{width:1280px;height:720px;overflow:hidden;position:relative;font-family:'Pretendard';color:#fff;background:{bg};font-variant-numeric:tabular-nums;white-space:nowrap}}
 .m{{position:absolute;right:44px;top:36px;display:flex;align-items:center;gap:14px;font-size:34px;font-weight:800;color:{mu}}}.m svg{{width:42px;height:42px}}
 .d{{position:absolute;left:44px;top:22px;font-size:88px;font-weight:900;letter-spacing:-.04em;line-height:1.15}}
-.v{{position:absolute;left:44px;top:136px}}.v small{{display:block;font-size:46px;font-weight:800;color:{mu};line-height:1.15}}.v b{{display:block;font-size:164px;font-weight:900;letter-spacing:-.05em;line-height:1.02;color:{col}}}
-.c{{position:absolute;right:120px;top:94px}}.l{{position:absolute;left:44px;right:44px;top:374px;border-top:4px solid {ln};padding-top:12px}}
+.v{{position:absolute;left:44px;top:136px}}.v small{{display:block;font-size:46px;font-weight:800;color:{mu};line-height:1.15}}.v b{{display:block;font-size:164px;font-weight:900;letter-spacing:-.05em;line-height:1.02}}
+.c{{position:absolute;right:120px;top:94px}}.l{{position:absolute;left:0;right:0;top:376px;bottom:0;background:#fff;padding:14px 44px 0}}
 .l p{{height:106px;display:flex;align-items:center;font-size:{fs}px;font-weight:900;letter-spacing:-.045em}}.l i{{width:14px;height:60px;border-radius:4px;background:currentColor;margin-right:24px}}</style></head><body>
 <svg class="c" width="330" height="270" viewBox="0 0 330 270"><path d="M165 6 L324 146 H232 V264 H98 V146 H6 Z" fill="#fff" stroke="#fff" stroke-width="12" stroke-linejoin="round" transform="{"" if up else "rotate(180 165 135)"}"/></svg>
 <div class="m">{LOGO}{NAME}</div><div class="d">{E(date)}</div><div class="v"><small>{E(lab)}</small><b>{E(val)}</b></div><div class="l">{li}</div></body></html>"""
