@@ -15,12 +15,21 @@
 - `intro` (`agenda`: 4 short lines), `market` (price and volume come from `history`; one extra chip such as market value; `note` at most 60 characters), `periods` (built from `history`; `note` at most 45 characters).
 - `board`: the day's headlines laid out as a list and read one by one, 1 to 4 items each. Use two boards for 5 to 8 items. `tag` at most 4 characters, `text` at most 32, `when` at most 10.
 - `story`: 2 to 4 of the biggest items in detail. `headline` at most 22 characters (`accent` is optional and is joined to it), `what`, `why` and `open` (what is still unknown) at most 65 characters each, 2 or 3 `chips` as key figures with labels of at most 16 characters. There are no pictures: `art`, `ring` and `people` are not used.
-- `calendar`: up to 5 events as `[date, event, detail]`. `sources`: up to 8 rows. `cta`.
+- `calendar`: a two-month calendar with coloured event days, then a list with D-days. The owner asked for this, so it replaces "up to 5 dated events" in the task. `events` holds `{date, kind, short, title, detail}`, oldest first. `date` is the US date, or `null` when it is not set. `kind`: `lockup`, `policy` (hearings, rulings, new rules), `earn`, `index`, `industry` (Nvidia CES or GTC, big rival launches), `deriv` (monthly options expiry, the third Friday), `holiday` (US market closed). `short` is the label in the day cell, at most 4 characters. `title` at most 16, `detail` at most 24. The list shows the first 8 events, without `deriv` and `holiday`. `narration` is two texts: one for the month view, one for the list.
+  - Start from the events in the newest content file in `../daily/`. On every run, check each date again, drop what has passed, and add new hearings, lock-up releases, earnings, index changes, court dates and product events. Past events leave the screen by themselves.
+  - Lock-up dates are counted from the prospectus and the share numbers are upper limits: say so. When a date is only expected, write `예상` or `미정` in `detail`. Never turn an estimate into a fixed date.
+- `sources`: up to 8 rows. `cta`.
 
 ## Style (chosen by the owner)
 This is a professional stock news programme. Screens look like a finance desk: charts with axes and dates, tables, plain dark background, one accent colour. Red means up and blue means down, as on Korean brokerage screens. No characters, cute props, emojis, jokes or teaser questions.
 - Headlines are sober statements of fact: `구글 코드 유출, 오픈AI 상장 준비`, not `무슨 일?`.
 - Narration sounds like a market news anchor: formal `-습니다` endings, terms such as `마감`, `전 거래일보다`, `상승`, `하락`, `웃돌았습니다`. No exclamation marks and no chatty lead-ins such as `한눈에 펼쳐보겠습니다` or `왜 중요할까요?`.
+
+## Standing coverage (asked for by the owner)
+Check these on every run, on top of the topics in the task. Give each at least one search.
+- **Nvidia and AI chips**: product roadmap (Vera Rubin, Rubin Ultra, Feynman), shipments, delays, export rules, big events (CES, GTC), and Anthropic's compute deals with Nvidia, Broadcom, Google and Amazon. Link it to Anthropic's compute supply, cost and financing.
+- **Rival models**: Google Gemini 4 (Neon, Carbon, Hydrogen and later), OpenAI, xAI and Meta launches, prices, benchmarks and usage share against the current Claude models.
+Report news on them when there is any: a headline, or a story if it is one of the biggest items. If nothing is new, leave them out. Do not repeat an old story as new, and put the date of the fact on screen. When the effect on ANT is your analysis and not a reported fact, begin `why` with `(분석)` and say `분석이 가능합니다` or similar. Say whose figure a benchmark or cost claim is.
 
 ## Narration
 - Hangul only: the build stops on digits, Latin letters, `$` or `%`. Write 쩜 for a decimal point (`이쩜오 퍼센트`), `오픈 에이아이`, `최고경영자`.

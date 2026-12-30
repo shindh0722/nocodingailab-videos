@@ -1,6 +1,6 @@
 """오늘의 앤트로픽(ANT) 뉴스 video builder, scene list edition (Korean, DAILY or WEEKLY).
 Usage: python make_video.py content.json outdir   |   python make_video.py --stats content.json   (see README.md)"""
-import hashlib, math, subprocess, os, re, sys, json, html as _html
+import calendar, hashlib, math, subprocess, os, re, sys, json, html as _html
 import datetime as _dt
 from playwright.sync_api import sync_playwright
 
@@ -85,8 +85,13 @@ td,th{text-align:left;font-weight:500}
 .sd{position:absolute;right:72px;top:336px;width:560px;background:#111b30;border:2px solid #26344f;padding:26px 36px 14px}
 .sd h4{font-size:30px;font-weight:700;color:#93a1bd;margin-bottom:12px}
 .sd div{border-top:2px solid #26344f;padding:20px 0}.sd b{display:block;font-size:56px;font-weight:800;letter-spacing:-.02em;line-height:1.15}.sd span{font-size:29px;color:#93a1bd}
-.cal{position:absolute;left:72px;right:72px;top:318px}
-.cal th{font-size:28px;color:#93a1bd;padding:0 0 14px}.cal td{font-size:42px;font-weight:700;border-top:2px solid #26344f;height:112px}.cal td:first-child{width:300px;color:#ff8a63}.cal td:last-child{font-size:33px;font-weight:500;color:#c9d3e6;width:560px}
+.cal{position:absolute;left:72px;right:72px;top:300px}
+.cal td{font-size:39px;font-weight:700;border-top:2px solid #26344f;height:81px;white-space:nowrap}.cal td:first-child{width:290px;color:#ff8a63}.cal td:nth-child(3){font-size:32px;font-weight:500;color:#c9d3e6}.cal td:last-child{width:130px;text-align:right;font-size:34px;color:#eef2f9}.cal i{display:inline-block;width:20px;height:20px;margin-right:18px}
+.lg{position:absolute;right:72px;top:206px;display:flex;gap:30px;font-size:29px;font-weight:600;color:#c9d3e6}.lg i{display:inline-block;width:22px;height:22px;margin-right:10px;vertical-align:-2px}
+.mos{position:absolute;left:72px;right:72px;top:276px;display:grid;grid-template-columns:1fr 1fr;gap:44px}
+.mo h3{font-size:38px;font-weight:800;margin-bottom:8px}.mo table{table-layout:fixed}.mo th{font-size:26px;color:#93a1bd;text-align:left;padding:0 0 6px 10px}
+.mo td{height:98px;border:2px solid #22304a;vertical-align:top;padding:3px 5px;font-size:27px;font-weight:600;line-height:1.05}.mo .we{color:#6f7d99}.mo .o{border-color:#141d31}.mo .ev{background:#17233d;color:#fff}.mo .td{outline:3px solid #eef2f9;outline-offset:-3px}
+.mo b{display:block;font-size:27px;font-weight:700;line-height:30px;margin-top:2px;text-align:center;letter-spacing:-.04em;white-space:nowrap}
 .src{position:absolute;left:72px;right:72px;top:300px}
 .src td{font-size:33px;border-top:2px solid #26344f;height:72px;color:#c9d3e6}.src td:first-child{width:300px;font-weight:700;color:#eef2f9}.src td:last-child{text-align:right;color:#93a1bd;font-size:29px}
 .it{position:absolute;left:72px;top:168px;width:820px}
@@ -144,6 +149,20 @@ def page(fg, art="", box=None, src="", idx=""):
 <div class="art" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px">{art}</div><div class="fg">{fg}</div><div class="foot"><span>{foot}</span><span>{E(idx)}</span></div></body></html>"""
 def hd(label, title, small=""): return f'<div class="hd"><div class="l">{E(label)}</div><div class="t">{E(title)}{f"<small>{E(small)}</small>" if small else ""}</div></div>'
 
+TODAY = _dt.date(*map(int, re.findall(r"\d+", C["date_foot"])[:3])) if "date_foot" in C else MK["day"]
+KINDS = {"lockup": ("보호예수 해제", "#ff6b3d"), "policy": ("청문회·규제", "#a78bfa"), "earn": ("실적", "#34c38f"), "index": ("지수", "#4a90ff"), "industry": ("업계 행사", "#e0b341"), "deriv": ("옵션 만기", "#6b7fa8"), "holiday": ("미국 휴장", "#3a4763")}
+def month(EV, y, m):
+    out = "".join(f"<th>{w}</th>" for w in "일월화수목금토")
+    body = ""
+    for w in calendar.Calendar(firstweekday=6).monthdatescalendar(y, m):
+        body += "<tr>"
+        for d in w:
+            K = [e for e in EV if e["d"] == d and d.month == m][:2]
+            tags = "".join(f'<b style="background:{KINDS[e["kind"]][1]};color:{"#dfe6f3" if e["kind"] in ("holiday","deriv") else "#0a0f1c"}">{E(e["short"])}</b>' for e in K)
+            body += f'<td class="{"o" if d.month != m else ""} {"we" if d.weekday() > 4 else ""} {"ev" if any(e["kind"] not in ("holiday","deriv") for e in K) else ""} {"td" if d == TODAY and d.month == m else ""}">{d.day if d.month == m else ""}{tags}</td>'
+        body += "</tr>"
+    return f'<div class="mo"><h3>{y}년 {m}월</h3><table><tr>{out}</tr>{body}</table></div>'
+
 def build_scenes():
     """Returns segments: html, narration, chapter label or None, box of the animated chart or None, first/last segment of its scene."""
     seg = []; boards = [x for x in C["scenes"] if x["type"] == "board"]; total = sum(len(b["items"]) for b in boards); item0 = bn = 0
@@ -178,8 +197,16 @@ def build_scenes():
             side = "".join(f"<div><b>{E(a)}</b><span>{E(b)}</span></div>" for a, b in s.get("chips", [])[:3])
             add(page(hd(f'심층 {stories.index(s)+1} · {s["label"]}', (s["headline"] + " " + s.get("accent", "")).strip()) + '<div class="st">' + "".join(f"<div class='r'><b>{a}</b><span>{E(b)}</span></div>" for a, b in rows) + f'</div><div class="sd"><h4>주요 수치</h4>{side}</div>', src=src), s.get("chapter", s["label"]))
         elif t == "calendar":
-            rows = "".join(f"<tr><td>{E(a)}</td><td>{E(b)}</td><td>{E(c)}</td></tr>" for a, b, c in s["items"][:5])
-            add(page(hd("향후 일정", "ANT 투자자가 확인할 날짜") + f'<div class="cal"><table><tr><th>날짜</th><th>일정</th><th>내용</th></tr>{rows}</table></div>', src=src), "향후 일정")
+            EV = [dict(e, d=_dt.date.fromisoformat(e["date"]) if e.get("date") else None) for e in s["events"]]; EV = [e for e in EV if not e["d"] or e["d"] >= TODAY]
+            for e in EV: assert e["kind"] in KINDS, f"unknown event kind {e['kind']}"
+            m = min([e["d"] for e in EV if e["d"] and e["kind"] != "holiday"], default=TODAY); m2 = (m.year + m.month // 12, m.month % 12 + 1)
+            used = [k for k in KINDS if any(e["kind"] == k and e["d"] and (e["d"].year, e["d"].month) in ((m.year, m.month), m2) for e in EV)]
+            lg = "".join(f'<span><i style="background:{KINDS[k][1]}"></i>{KINDS[k][0]}</span>' for k in used)
+            nar = s["narration"]; assert len(nar) == 2, "calendar narration is [month view, event list]"
+            add(page(hd("향후 일정", "ANT 주요 일정 달력", "미국 현지 날짜") + f'<div class="lg">{lg}</div><div class="mos">{month(EV, m.year, m.month)}{month(EV, *m2)}</div>', src=src, idx="1 / 2"), "향후 일정 달력", None, True, True, nar[0])
+            L8 = [e for e in EV if e["kind"] not in ("deriv", "holiday")][:8]
+            rows = "".join(f'<tr><td>{(("" if e["d"].year == TODAY.year or e["d"].year == TODAY.year + 1 and e["d"].month < 3 else f"{e['d'].year}. ") + f"{e['d'].month}월 {e['d'].day}일") if e["d"] else "미정"}</td><td><i style="background:{KINDS[e["kind"]][1]}"></i>{E(e["title"])}</td><td>{E(e.get("detail",""))}</td><td>{f"D-{(e['d']-TODAY).days}" if e["d"] else "–"}</td></tr>' for e in L8)
+            add(page(hd("향후 일정", "일정별 세부 내용", "D-day는 한국 날짜 기준") + f'<div class="cal"><table>{rows}</table></div>', src=src, idx="2 / 2"), None, None, True, True, nar[1])
         elif t == "sources":
             rows = "".join(f"<tr><td>{E(a)}</td><td>{E(b)}</td><td>{E(c)}</td></tr>" for a, b, c in s["items"][:8])
             add(page(hd("자료 출처", "이번 브리핑의 근거 자료") + f'<div class="src"><table>{rows}</table></div>'), "출처")
