@@ -302,29 +302,16 @@ def render(durs, seg):
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", joined, "-i", nar, "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", tmp], check=True)
     os.replace(tmp, os.path.join(OUTDIR, "video.mp4"))
 
+THUMB_DESIGN = 1
 def thumbnail():
-    """Cover: date with weekday, change from the previous close, and the day's main headlines (the owner's own spec)."""
-    lab, val = (C["thumb_change"] if C.get("thumb_change") else ["ANT 전일 대비", pct(MK["chg"], 2 if abs(MK["chg"]) < 9.995 else 1)])
-    up = not str(val).startswith("-")   # the figure and arrow carry the colour (red up, blue down); the background stays calm
-    acc = "#e0162b" if up else "#1457e6"
-    if C.get("thumb_theme") == "dark": bg, fg, mu, col = "#0d1528", "#fff", "#c9d3e6", "#ff4d5e" if up else "#5b9bff"
-    else: bg, fg, mu, col = "#ffe4e4" if up else "#dfeaff", "#0a0f1c", "#4a5670", acc
-    items = [str(x) for x in C.get("thumb_items") or [C["thumb_hook"]]][:3]; fs = min([88] + [int(1130 / (sum(.92 if ord(c) > 0x2000 else .5 for c in x))) for x in items])
-    d = MK["day"] if "date_foot" not in C else TODAY
-    date = C.get("thumb_date_text") or f"{d.month}월 {d.day}일 ({'월화수목금토일'[d.weekday()]})"
-    li = "".join(f'<p style="color:{acc if n == 0 else "#0a0f1c"}"><i></i>{E(x)}</p>' for n, x in enumerate(items))
-    html = f"""<html><head><meta charset="utf-8"><style>*{{margin:0;padding:0;box-sizing:border-box}}
-body{{width:1280px;height:720px;overflow:hidden;position:relative;font-family:'Pretendard';color:{fg};background:{bg};font-variant-numeric:tabular-nums;white-space:nowrap}}
-.m{{position:absolute;right:44px;top:36px;display:flex;align-items:center;gap:14px;font-size:34px;font-weight:800;color:{mu}}}.m svg{{width:42px;height:42px}}
-.d{{position:absolute;left:44px;top:22px;font-size:88px;font-weight:900;letter-spacing:-.04em;line-height:1.15}}
-.v{{position:absolute;left:44px;top:128px}}.v small{{display:block;font-size:46px;font-weight:800;color:{mu};line-height:1.15}}.v b{{display:flex;align-items:center;font-size:196px;font-weight:900;letter-spacing:-.05em;line-height:.94;color:{col}}}
-.v svg{{margin-left:34px;flex:none}}.l{{position:absolute;left:0;right:0;top:376px;bottom:0;background:#fff;padding:14px 44px 0}}
-.l p{{height:106px;display:flex;align-items:center;font-size:{fs}px;font-weight:900;letter-spacing:-.045em}}.l i{{width:14px;height:60px;border-radius:4px;background:currentColor;margin-right:24px}}</style></head><body>
-<div class="m">{LOGO}{NAME}</div><div class="d">{E(date)}</div><div class="v"><small>{E(lab)}</small><b>{E(val)}<svg width="132" height="140" viewBox="0 0 132 140"><path d="M66 6 L126 70 H92 V134 H40 V70 H6 Z" fill="{col}" stroke="{col}" stroke-width="10" stroke-linejoin="round" transform="{"" if up else "rotate(180 66 70)"}"/></svg></b></div><div class="l">{li}</div></body></html>"""
+    """Cover, the owner's own spec: large date, percent change, share price line. Designs are in cover.py."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from cover import cover, FIT
+    lab, val = C.get("thumb_change") or ["전일 대비", pct(MK["chg"], 2 if abs(MK["chg"]) < 9.995 else 1)]
+    d = TODAY; wd = "월화수목금토일"[d.weekday()]; wk = C.get("thumb_week")   # weekly: [month, week number]
+    date, chip, big = (f"{wk[0]}월 {wk[1]}주차", "주간", [f"{wk[0]}월", wk[1], "주차"]) if wk else (f"{d.month}월 {d.day}일", wd, [f"{d.month}월", d.day, f"{wd}요일"])
+    html = cover(C.get("thumb_design", THUMB_DESIGN), MK["H"][-22:], str(val), lab, date, chip, big, f'${MK["close"]:.2f}', LOGO, NAME)
     with sync_playwright() as p:
-        b = p.chromium.launch(**BROWSER); pg = b.new_page(viewport={"width": 1280, "height": 720}); pg.set_content(html); pg.wait_for_timeout(300)
-        wide = pg.evaluate("Math.max(...[...document.querySelectorAll('.l p')].map(e=>{const r=document.createRange();r.selectNodeContents(e);return r.getBoundingClientRect().right}))")
-        assert wide <= 1250, f"cover headline too wide ({wide:.0f}px)"
+        b = p.chromium.launch(**BROWSER); pg = b.new_page(viewport={"width": 1280, "height": 720}); pg.set_content(html); pg.wait_for_timeout(300); pg.evaluate(FIT)
         pg.screenshot(path=os.path.join(OUTDIR, "thumb.png")); b.close()
 
 if __name__ == "__main__":
