@@ -1,6 +1,6 @@
 """Cover designs. Each shows the date in large type, the percent change with an arrow, and the share price line of the last month.
 Red is up and blue is down. 1: dark market board. 2: desk calendar with up to 3 headlines (the owner's pick). 3: giant figure."""
-FIT = """document.querySelectorAll('.fit').forEach(e=>{let f=parseFloat(getComputedStyle(e).fontSize);while(e.offsetWidth>+e.dataset.w&&f>60){f-=2;e.style.fontSize=f+'px'}})"""
+FIT = """document.querySelectorAll('.fit').forEach(e=>{let f=parseFloat(getComputedStyle(e).fontSize);while(e.offsetWidth>+e.dataset.w&&f>30){f-=2;e.style.fontSize=f+'px'}})"""
 
 def cover(design, rows, val, lab, date, chip, big, price, LOGO, NAME, items=()):
     up = not val.startswith("-"); v = [x[3] for x in rows]; vol = [x[4] for x in rows]; lo, hi = min(v), max(v)
