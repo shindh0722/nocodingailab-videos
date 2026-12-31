@@ -60,3 +60,10 @@ Report news on them when there is any: a headline, or a story if it is one of th
 - Hangul only: the build stops on digits, Latin letters, `$` or `%`. Write 쩜 for a decimal point (`이쩜오 퍼센트`), `오픈 에이아이`, `최고경영자`.
 - Two anchors take turns segment by segment (each board item is a segment), so each text must stand alone.
 - No photos or logos of real people or companies.
+
+## Shorts (sample format of 2026-12-31, waiting for the owner's approval)
+`$P shorts.py daily_content.json shorts.json outdir` builds one vertical video (1080x1920, under 60 seconds) per entry; copy `example_shorts.json`. It reuses the voices, listening check and film assembly of `make_video.py` and does not change them. It must print `VOICE CHECK OK` for each Short.
+- One Short is one story, taken from that day's checked daily content. Two-line factual headline that stays on screen, figures in the panel, caption for viewers without sound, last screen points to the full video.
+- `투자 권유가 아닙니다` is on every screen: never remove it. Same style rules as the daily: no characters, jokes or teaser questions.
+- Upload only after the daily video is out: the upload capacity is shared. Never upload without the owner's approval.
+- The clickable link from a Short to the full video ("related video") cannot be set by our tools. The owner sets it in YouTube Studio. Links in a Short's description or comments are not clickable.
