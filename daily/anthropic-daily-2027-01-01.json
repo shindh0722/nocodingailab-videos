@@ -1,0 +1,184 @@
+{
+ "edition": "DAILY",
+ "weekday": "Friday",
+ "date_short": "Jan 1, 2027",
+ "date_long": "Friday, January 1, 2027",
+ "date_foot": "Jan 1, 2027",
+ "thumb_date": "Jan 1",
+ "year": "2027",
+ "tagline": "Markets, leadership, headlines and rivals",
+ "thumb_hook": "ANT drops 5.65% to end 2026",
+ "market": {
+  "price": "$144.70",
+  "change": "-5.65%",
+  "up": false,
+  "chips": [
+   [
+    "-5.4%",
+    "5 sessions, Dec 23 to 31"
+   ],
+   [
+    "+74.3%",
+    "vs $83 IPO price"
+   ],
+   [
+    "Jan 5",
+    "lock-up ends, up to 303M shares"
+   ]
+  ],
+  "note": "SEC EDGAR could not be checked for today's edition. No new Anthropic filing is confirmed.",
+  "closes": [
+   [
+    "Dec 21",
+    148.5
+   ],
+   [
+    "22",
+    137.85
+   ],
+   [
+    "23",
+    152.91
+   ],
+   [
+    "24",
+    157.05
+   ],
+   [
+    "28",
+    154.16
+   ],
+   [
+    "29",
+    150.34
+   ],
+   [
+    "30",
+    153.37
+   ],
+   [
+    "31",
+    144.7
+   ]
+  ],
+  "chart_note": "US markets are closed Jan 1. Latest session: Dec 31.",
+  "source": "FinancialContent, ANT history, Dec 31"
+ },
+ "glance": [
+  [
+   "Leadership",
+   "Amodei reportedly puts security first in 2027"
+  ],
+  [
+   "Anthropic",
+   "Claude Desktop device check ends after backlash"
+  ],
+  [
+   "Competition",
+   "NYT: SpaceX engineers used Claude to train Grok"
+  ]
+ ],
+ "sections": [
+  {
+   "label": "Leadership",
+   "headline": "Amodei:",
+   "accent": "security comes first",
+   "body": "CEO Dario Amodei reportedly said security is the top priority for the new year, even if model development slows, and that more senior researchers will move to security work in January.",
+   "chips": [
+    [
+     "January",
+     "researchers shift, reportedly"
+    ],
+    [
+     "Dec 31",
+     "reported by The Next Web"
+    ]
+   ],
+   "source": "The Next Web, Dec 31, 2026 (reported)",
+   "art": "people",
+   "people": [
+    {
+     "initials": "DA",
+     "name": "Dario Amodei",
+     "title": "CEO and co-founder",
+     "stat": "No. 1",
+     "label": "security as 2027 priority, reportedly"
+    }
+   ]
+  },
+  {
+   "label": "Anthropic news",
+   "headline": "Device check",
+   "accent": "switched off",
+   "body": "Anthropic ended a Claude Desktop fraud test that read hardware serial numbers and VPN details, and says it is deleting the data. Two users reportedly filed a proposed class action on December 30.",
+   "chips": [
+    [
+     "Under 10%",
+     "of personal desktop accounts"
+    ],
+    [
+     "Dec 30",
+     "lawsuit reportedly filed"
+    ]
+   ],
+   "source": "The Mac Observer  ·  CryptoSlate  ·  TweakTown, Dec 30-31, 2026",
+   "art": "servers",
+   "art_label": "Device check removed"
+  },
+  {
+   "label": "The competition",
+   "headline": "Grok trained on",
+   "accent": "Claude?",
+   "body": "The New York Times reports SpaceX engineers secretly used Claude to improve Grok for more than a year. Anthropic reportedly cut them off for good and can now audit SpaceX's use. Neither company commented.",
+   "chips": [
+    [
+     "1 year+",
+     "of covert use, per NYT"
+    ],
+    [
+     "Dec 30",
+     "reported via Electrek"
+    ]
+   ],
+   "source": "Electrek, citing The New York Times, Dec 30, 2026",
+   "art": "network"
+  }
+ ],
+ "sources": [
+  [
+   "Market",
+   "FinancialContent, ANT historical prices",
+   "financialcontent.com  ·  Dec 31"
+  ],
+  [
+   "Filings",
+   "SEC EDGAR, not checked today",
+   "sec.gov  ·  no new filing confirmed"
+  ],
+  [
+   "Leadership",
+   "The Next Web (reported)",
+   "Dec 31"
+  ],
+  [
+   "Anthropic",
+   "The Mac Observer; CryptoSlate; TweakTown",
+   "Dec 30 to 31"
+  ],
+  [
+   "Competition",
+   "Electrek, citing The New York Times",
+   "Dec 30"
+  ]
+ ],
+ "narration": [
+  "This is Anthropic Daily News, for Friday, January first, twenty twenty-seven! Let's get into it!",
+  "First, the market. Anthropic shares closed at one hundred forty-four dollars and seventy cents on Thursday, the last session of twenty twenty-six. That is down five point six five percent on the day, and down five point four percent over five sessions. The stock still sits seventy-four point three percent above the I P O price of eighty-three dollars. U.S. markets are closed today for New Year's Day. A share lock-up ends on January fifth. On filings, we could not check S E C EDGAR today, so no new filing is confirmed.",
+  "Here is today at a glance. In leadership, Dario Amodei reportedly puts security first. At Anthropic, a Claude Desktop device check ends after a backlash. And among rivals, a report says SpaceX engineers used Claude to train Grok.",
+  "Leadership. Chief executive Dario Amodei reportedly said security is the top priority for the new year, even if model development slows. More senior researchers are reportedly moving to security work in January.",
+  "Anthropic news. The company ended a fraud test in Claude Desktop that read hardware serial numbers and V P N details. Anthropic says it touched fewer than ten percent of personal desktop accounts, and that it is deleting the data. Two users reportedly filed a proposed class action on December thirtieth.",
+  "The competition. The New York Times reports that SpaceX engineers secretly used Claude to improve Grok for more than a year. Anthropic reportedly cut those engineers off permanently, and can now audit how SpaceX uses its models. Neither company commented.",
+  "Sources for today's briefing are on screen. That's the briefing.",
+  "We bring you Anthropic breaking news every day. Please subscribe, tap like, and turn on alerts, so you never miss it. See you tomorrow."
+ ]
+}
