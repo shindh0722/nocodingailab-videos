@@ -26,4 +26,5 @@ for f in "Anton" "Archivo Black" "Black Han Sans" "Fira Sans" "Pretendard"; do f
 ls "$CACHE"/sherpa-onnx-supertonic-3*/vocoder.int8.onnx >/dev/null
 ls "$CACHE"/sherpa-onnx-zipformer-korean*/encoder-epoch-99-avg-1.int8.onnx "$CACHE"/sherpa-onnx-zipformer-korean*/tokens.txt >/dev/null
 "$CACHE/venv/bin/python" -c "import sherpa_onnx, soundfile, playwright"
+python3 "$(dirname "$0")/trading_day.py"   # says whether today gets market news at all
 echo "SETUP OK"

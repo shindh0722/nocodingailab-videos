@@ -218,7 +218,10 @@ def build_scenes():
             rows = "".join(f"<tr><td>{E(a)}</td><td>{E(b)}</td><td>{E(c)}</td></tr>" for a, b, c in s["items"][:8])
             add(page(hd("자료 출처", "이번 브리핑의 근거 자료") + f'<div class="src"><table>{rows}</table></div>'), "출처")
         elif t == "cta":
-            add(page(f'<div class="ct">{logo(6, "big")}<div class="a">구독과 알림 설정으로<br>매일 아침 받아보세요</div><p>앤트로픽 주가와 공시, 경쟁사 동향을 정리해 전해드립니다.</p><table><tr><td>월요일 ~ 토요일</td><td>데일리 브리핑: 전일 주가와 거래량, 주요 뉴스</td></tr><tr><td>일요일</td><td>주간 브리핑: 한 주의 흐름과 심층 분석</td></tr></table></div>'), "마무리")
+            sys.path.insert(0, HERE); from trading_day import closing, next_daily   # the spoken ending is fixed here, so it always names the right day
+            pub = TODAY + _dt.timedelta(6 - TODAY.weekday()) if WEEKLY else TODAY   # the weekly goes out on Sunday
+            s["narration"] = ("앤트로픽 데일리 뉴스는 미국 장이 열린 다음 날 아침에 전해드립니다. 구독과 알림 설정을 부탁드립니다. " + closing(pub) + " 다음 주에 다시 뵙겠습니다.") if WEEKLY else ("미국 장이 열린 다음 날 아침마다, 앤트로픽 주가와 주요 뉴스를 전해드립니다. 구독과 알림 설정을 부탁드립니다. " + closing(TODAY)); nx = next_daily(pub)
+            add(page(f'<div class="ct">{logo(6, "big")}<div class="a">구독과 알림 설정으로<br>아침마다 받아보세요</div><p>앤트로픽 주가와 공시, 경쟁사 동향을 정리해 전해드립니다.</p><table><tr><td>화요일 ~ 토요일</td><td>데일리: 전일 미국장 주가와 주요 뉴스 (휴장 다음 날 제외)</td></tr><tr><td>일요일</td><td>주간 브리핑: 한 주의 흐름과 심층 분석</td></tr><tr><td>다음 증시 뉴스</td><td style="color:#ffe14d;font-weight:800">{nx.month}월 {nx.day}일 {"월화수목금토일"[nx.weekday()]}요일 아침</td></tr></table></div>'), "마무리")
         else: raise SystemExit(f"unknown scene type {t}")
     return seg
 
@@ -393,6 +396,9 @@ if __name__ == "__main__":
                 print("sectors", [(n, round(v, 1)) for n, _, _, v in sectors(x)])
         for p in MK["P"]: print(f'{p["name"]} ({p["basis"]} {p["base"]:.2f}, {p["days"]} sessions): {pct(p["chg"],1)} high {p["high"]:.2f} low {p["low"]:.2f} average volume {hangul_vol(p["vol"])}')
         print("last closes", [(str(x[0]), x[3]) for x in MK["H"][-8:]]); sys.exit()
+    if not WEEKLY:
+        sys.path.insert(0, HERE); from trading_day import mode
+        if mode(TODAY) != "DAILY": sys.exit(f"NO DAILY ON {TODAY}: no US session closed since the day before. Run trading_day.py and see README, Specials.")
     seg = build_scenes()
     bad = [x["nar"] for x in seg if re.search(r"[0-9A-Za-z$%]", x["nar"])]
     assert not bad, f"narration must be Hangul only: {bad}"

@@ -1,0 +1,3 @@
+# Korean dates whose special video is already being made in a project thread. One date per line, then a note.
+2027-01-02 Amodei statement
+2027-01-04 5 January lock-up release
