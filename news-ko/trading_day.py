@@ -31,9 +31,14 @@ def closing(d):
     if n == d + D1: return "내일 아침 다시 뵙겠습니다."
     h = HOLIDAYS.get(str(d)); return (f"오늘 밤 미국 증시는 {h}로 휴장합니다. " if h else "") + f"다음 증시 뉴스는 {'월화수목금토일'[n.weekday()]}요일 아침에 전해드리겠습니다."
 
+def release(d):
+    """Owner's rule of 2027-01-01: on Saturdays videos go public at 9:00 Korean time, on other days at once."""
+    return f'UPLOAD with privacy_status "private" and publish_at "{d}T09:00:00+09:00" (Saturday: public at 9:00 Korean time; if it is already past 8:55, upload as "public")' if d.weekday() == 5 else 'UPLOAD with privacy_status "public"'
+
 if __name__ == "__main__":
     d = dt.date.fromisoformat(sys.argv[1]) if len(sys.argv) > 1 else kst_today(); m = mode(d); s = d - D1
     while not session(s): s -= D1
     print(f"TODAY {d} MODE {m} | last US session {s} | next market news {next_daily(d)} | closing: {closing(d)}")
     print({"DAILY": "-> make and publish the daily market news.", "WEEKLY": "-> weekly edition.", "COVERED": "-> no new US close, and a project thread already makes today's special. Make and upload nothing.",
            "SPECIAL": "-> no new US close. Do NOT make market news. Prepare an interview or in-depth special for the owner's review (README, Specials)."}[m])
+    if m == "DAILY": print(release(d) + ". SAFE MODE: private, without publish_at.")

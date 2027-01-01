@@ -43,6 +43,8 @@ The build also writes `post.png` (square summary image) and `post.txt` (its capt
 ## Deadline: the daily must be on YouTube before 7:00 Korean time (the owner listens on the way to work)
 The run starts at 6:05, five minutes after the US close in winter (6:00 Korean time; 5:00 in US summer time). Plan: run `setup.sh` in the background while you search; collect the news first (done by 6:22); read the closing price and volume last, just before writing the content (by 6:27), because price pages lag behind the close, and check that the date on the page is the session that has just ended; start the build by 6:32; upload by 6:45. If only the final volume is not settled yet, use the latest dated figure and say `잠정`. If the first price page still shows the day before, try the other sources and wait up to 5 minutes before you use SAFE MODE. Do not cut the checks to save time: a correct video at 7:10 is better than a wrong one at 6:50.
 
+**Saturday: public at 9:00 Korean time** (owner's rule of 2027-01-01, market news and specials alike: people are still asleep earlier). Work at the usual time, then upload with `privacy_status` `private` and `publish_at` `YYYY-MM-DDT09:00:00+09:00`, so YouTube makes it public by itself. This wins over `public` in the task text. `trading_day.py` prints the exact values. Set the cover right after the upload as usual. In the report write `오전 9시에 자동으로 공개됩니다` and that the channel post should wait until then. If it is already past 8:55, upload as `public`. In SAFE MODE leave `publish_at` out. Tuesday to Friday stays before 7:00.
+
 `content.json` follows `example_content.json`.
 
 ## Top level
