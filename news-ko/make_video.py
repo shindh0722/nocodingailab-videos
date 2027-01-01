@@ -143,11 +143,13 @@ def chart(rows, title, w, h, every, base=None, marks=True):
 <svg class="a-w" x="0" y="0" width="100%" height="{h}" preserveAspectRatio="xMinYMin slice">{bars}<polygon points="{X[0]:.1f},{y1} {pl} {X[-1]:.1f},{y1}" fill="{col}" fill-opacity=".10"/><polyline points="{pl}" fill="none" stroke="{col}" stroke-width="5" stroke-linejoin="round"/></svg>
 <g class="a-f">{extra}<circle cx="{X[-1]:.1f}" cy="{ly:.1f}" r="8" fill="{col}"/><rect x="{x1+4}" y="{ly-23:.1f}" width="102" height="46" fill="{col}"/><text x="{x1+55}" y="{ly+10:.1f}" fill="#fff" font-size="28" font-weight="700" text-anchor="middle" font-family="Pretendard">{vals[-1]:.2f}</text></g></svg>"""
 
+sys.path.insert(0, HERE); import notice
+NOTICE = notice.LIVE or "NOTICE" in os.environ   # NOTICE=1 builds a sample before the owner has approved it
 def page(fg, art="", box=None, src="", idx=""):
     x, y, w, h = box or (0, 0, 0, 0)
     foot = f"자료: {E(src)}" if src else "독립 제작 브리핑 · 앤트로픽과 관련 없는 채널 · 투자 조언 아님"
-    return f"""<html><head><meta charset="utf-8"><style>{CSS}</style></head><body><div class="bg"></div>
-<div class="mast">{LOGO}<div class="word">{NAME}</div><div class="tk">ANT <b>{MK["close"]:.2f}</b> {move(MK["chg"])}</div><div class="md">{E(C["date_short"])} {E(C["weekday"])}</div></div>
+    return f"""<html><head><meta charset="utf-8"><style>{CSS}{notice.CSS}</style></head><body><div class="bg"></div>
+<div class="mast">{LOGO}<div class="word">{NAME}</div>{f"""<div class="ntb">{notice.BAR}</div>""" if NOTICE else ""}<div class="tk">ANT <b>{MK["close"]:.2f}</b> {move(MK["chg"])}</div><div class="md">{E(C["date_short"])} {E(C["weekday"])}</div></div>
 <div class="art" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px">{art}</div><div class="fg">{fg}</div><div class="foot"><span>{foot}</span><span>{E(idx)}</span></div></body></html>"""
 def hd(label, title, small=""): return f'<div class="hd"><div class="l">{E(label)}</div><div class="t">{E(title)}{f"<small>{E(small)}</small>" if small else ""}</div></div>'
 
@@ -218,6 +220,7 @@ def build_scenes():
             rows = "".join(f"<tr><td>{E(a)}</td><td>{E(b)}</td><td>{E(c)}</td></tr>" for a, b, c in s["items"][:8])
             add(page(hd("자료 출처", "이번 브리핑의 근거 자료") + f'<div class="src"><table>{rows}</table></div>'), "출처")
         elif t == "cta":
+            if NOTICE: notice.add(sys.modules[__name__], lambda html, nar, ch: add(html, ch, nar=nar))
             sys.path.insert(0, HERE); from trading_day import closing, next_daily   # the spoken ending is fixed here, so it always names the right day
             pub = TODAY + _dt.timedelta(6 - TODAY.weekday()) if WEEKLY else TODAY   # the weekly goes out on Sunday
             s["narration"] = ("앤트로픽 데일리 뉴스는 미국 장이 열린 다음 날 아침에 전해드립니다. 구독과 알림 설정을 부탁드립니다. " + closing(pub) + " 다음 주에 다시 뵙겠습니다.") if WEEKLY else ("미국 장이 열린 다음 날 아침마다, 앤트로픽 주가와 주요 뉴스를 전해드립니다. 구독과 알림 설정을 부탁드립니다. " + closing(TODAY)); nx = next_daily(pub)
@@ -413,7 +416,7 @@ if __name__ == "__main__":
     for d, x in zip(durs, seg):
         if x["ch"]: marks.append(f"{int(t)//60:02d}:{int(t)%60:02d} {x['ch']}")
         t += d
-    json.dump({"duration": round(sum(durs), 1), "chapters": marks, "hashtags": HASHTAGS, "tags": TAGS}, open(os.path.join(OUTDIR, "info.json"), "w"), ensure_ascii=False, indent=1)
+    json.dump({"duration": round(sum(durs), 1), "chapters": marks, "hashtags": HASHTAGS, "tags": TAGS, **({"notice": notice.DESCRIPTION} if NOTICE else {})}, open(os.path.join(OUTDIR, "info.json"), "w"), ensure_ascii=False, indent=1)
     if not WEEKLY:
         try: postcard(); print("POST OK")
         except Exception as e: print("POST IMAGE FAILED, the video is fine:", repr(e)[:300])   # never holds up the video

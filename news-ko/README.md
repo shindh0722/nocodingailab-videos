@@ -22,6 +22,12 @@ The owner wants an interview or an in-depth analysis on those days. It is NOT pu
 - Save video, cover and builder in `/mnt/project-files/anthropic-news/special-YYYY-MM-DD/`. Report with the video and cover attached, the title, one line on the topic, and ask whether to publish. Upload (public) only when the owner says yes in that thread.
 - `specials_covered.txt` lists dates that project threads already handle.
 
+## Investment notice (asked for by the owner on 2027-01-01, every video)
+`notice.py` holds one text, one look and one spoken version for the daily, the weekly and the specials: a full screen read aloud just before the closing scene, and a yellow label in the top bar all the way through. Change the wording only there.
+- Daily and weekly: built in when `LIVE = True` (only after the owner has approved the sample). `NOTICE=1` in front of the build command makes a sample before that. Write nothing in the content for it.
+- Specials: `import make_video as mv, notice`, then `mv.NOTICE = True` before the first `page()`, and `notice.add(mv, add)` just before the last scene (`add` takes html, narration, chapter label).
+- YouTube description: when `info.json` has `notice` (for a special: `notice.DESCRIPTION`), put that whole text in the description instead of the shorter "투자 조언이 아닙니다" sentence of the task.
+
 ## YouTube tags (asked for by the owner on 2026-12-30, daily and weekly)
 The owner chose this list after the task text was written, so use it instead of the hashtags and tags listed there.
 - Last line of the description: the `hashtags` line from `info.json`, exactly as it is. YouTube shows the first three above the title, so keep the order.
