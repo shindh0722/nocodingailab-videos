@@ -221,7 +221,7 @@ def build_scenes():
             rows = "".join(f"<tr><td>{E(a)}</td><td>{E(b)}</td><td>{E(c)}</td></tr>" for a, b, c in s["items"][:8])
             add(page(hd("자료 출처", "이번 브리핑의 근거 자료") + f'<div class="src"><table>{rows}</table></div>'), "출처")
         elif t == "cta":
-            if NOTICE: notice.add(sys.modules[__name__], lambda html, nar, ch: add(html, ch, nar=nar))
+            if NOTICE: notice.add(sys.modules[__name__], lambda html, nar, ch: add(html, ch, last=False, nar=nar))   # last=False: shorter pause, so the scene stays under 5 seconds
             sys.path.insert(0, HERE); from trading_day import closing, next_daily   # the spoken ending is fixed here, so it always names the right day
             pub = TODAY + _dt.timedelta(6 - TODAY.weekday()) if WEEKLY else TODAY   # the weekly goes out on Sunday
             s["narration"] = ("앤트로픽 데일리 뉴스는 미국 장이 열린 다음 날 아침에 전해드립니다. 구독과 알림 설정을 부탁드립니다. " + closing(pub) + " 다음 주에 다시 뵙겠습니다.") if WEEKLY else ("미국 장이 열린 다음 날 아침마다, 앤트로픽 주가와 주요 뉴스를 전해드립니다. 구독과 알림 설정을 부탁드립니다. " + closing(TODAY)); nx = next_daily(pub)

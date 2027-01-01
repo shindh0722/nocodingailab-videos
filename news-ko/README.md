@@ -23,9 +23,9 @@ The owner wants an interview or an in-depth analysis on those days. It is NOT pu
 - `specials_covered.txt` lists dates that project threads already handle.
 
 ## Investment notice (asked for by the owner on 2027-01-01, every video)
-`notice.py` holds one text, one look and one spoken version for the daily, the weekly and the specials: a full screen read aloud just before the closing scene, and small plain text in the bottom line of every screen (no box, no bright colour: the owner found that distracting). Change the wording only there.
+`notice.py` holds one text, one look and one spoken version for the daily, the weekly and the specials: a full screen just before the closing scene, with two short spoken sentences, 4 to 5 seconds in all (the owner asked for that; the full text is only on screen and in the description), and small plain text in the bottom line of every screen (no box, no bright colour: the owner found that distracting). Change the wording only there.
 - Daily and weekly: built in (`LIVE = True`, approved by the owner on 2027-01-01). Write nothing in the content for it.
-- Specials: `import make_video as mv, notice`, then `notice.add(mv, add)` just before the last scene (`add` takes html, narration, chapter label). Its own `page()` puts `투자 권유가 아닙니다` in the bottom line, as in the Amodei builder.
+- Specials: `import make_video as mv, notice`, then `notice.add(mv, add)` just before the last scene (`add` takes html, narration, chapter label). Use a pause of 0.85 instead of 1.3 seconds for it, so it stays under 5 seconds. Its own `page()` puts `투자 권유가 아닙니다` in the bottom line, as in the Amodei builder.
 - YouTube description: when `info.json` has `notice` (for a special: `notice.DESCRIPTION`), put that whole text in the description instead of the shorter "투자 조언이 아닙니다" sentence of the task.
 
 ## YouTube tags (asked for by the owner on 2026-12-30, daily and weekly)
