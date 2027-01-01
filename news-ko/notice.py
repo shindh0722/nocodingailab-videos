@@ -1,6 +1,6 @@
 """The "not investment advice" notice, one text and one look for every video (asked for by the owner on 2027-01-01).
 Daily and weekly add it by themselves when LIVE is True. A special: `import notice`, notice.add(mv, add) just before its last scene, and its own page() puts BAR in the bottom line."""
-LIVE = False   # turn on only after the owner has approved the sample
+LIVE = True   # approved by the owner on 2027-01-01
 BAR = "투자 권유가 아닙니다"   # small plain text in the bottom line of every screen; the owner found a yellow box in the top bar too loud (2027-01-01)
 TITLE = "투자 권유가 아닙니다"
 LINES = [("정보 제공", "공개된 뉴스와 자료를 정리한 <b>정보 제공용</b> 콘텐츠입니다."),
