@@ -1,0 +1,187 @@
+{
+ "edition": "DAILY",
+ "weekday": "Saturday",
+ "date_short": "Jan 2, 2027",
+ "date_long": "Saturday, January 2, 2027",
+ "date_foot": "Jan 2, 2027",
+ "thumb_date": "Jan 2",
+ "year": "2027",
+ "tagline": "Markets, leadership, headlines and rivals",
+ "thumb_hook": "ANT ends 2026 at $144.70",
+ "market": {
+  "price": "$144.70",
+  "change": "-5.65%",
+  "up": false,
+  "chips": [
+   [
+    "-5.4%",
+    "5 sessions, Dec 23 to 31"
+   ],
+   [
+    "+74.3%",
+    "vs $83 IPO price"
+   ],
+   [
+    "Jan 5",
+    "lock-up ends, reportedly"
+   ]
+  ],
+  "note": "Newest SEC filing: a Form 4 filed December 1, 2026. No newer Anthropic filing appears on EDGAR as of January 1.",
+  "closes": [
+   [
+    "Dec 21",
+    148.5
+   ],
+   [
+    "22",
+    137.85
+   ],
+   [
+    "23",
+    152.91
+   ],
+   [
+    "24",
+    157.05
+   ],
+   [
+    "28",
+    154.16
+   ],
+   [
+    "29",
+    150.34
+   ],
+   [
+    "30",
+    153.37
+   ],
+   [
+    "31",
+    144.7
+   ]
+  ],
+  "chart_note": "US markets were closed Jan 1. Latest session: Dec 31.",
+  "source": "FinancialContent, ANT history  ·  SEC EDGAR"
+ },
+ "glance": [
+  [
+   "Leadership",
+   "No new reports; Amodei's security pledge stands"
+  ],
+  [
+   "Anthropic",
+   "No new launch; device check ended Dec 30-31"
+  ],
+  [
+   "Competition",
+   "OpenAI reportedly eyes a first-half 2027 listing"
+  ]
+ ],
+ "sections": [
+  {
+   "label": "Leadership",
+   "headline": "A quiet start",
+   "accent": "to 2027",
+   "body": "Today's check found no new confirmed reports on Anthropic's leaders in the last 24 hours. Most recent: on December 31, The Next Web reported that CEO Dario Amodei put security first for the new year.",
+   "chips": [
+    [
+     "0",
+     "new reports in 24 hours"
+    ],
+    [
+     "Dec 31",
+     "latest item, The Next Web"
+    ]
+   ],
+   "source": "The Next Web, Dec 31, 2026 (reported)",
+   "art": "people",
+   "people": [
+    {
+     "initials": "DA",
+     "name": "Dario Amodei",
+     "title": "CEO and co-founder",
+     "stat": "Dec 31",
+     "label": "security-first pledge, reportedly"
+    }
+   ]
+  },
+  {
+   "label": "Anthropic news",
+   "headline": "Device check",
+   "accent": "fallout",
+   "body": "No new official announcement in the last 24 hours. Most recent, Dec 30 to 31: Anthropic ended a Claude Desktop fraud test and says it is deleting the data. A proposed class action was reportedly filed.",
+   "chips": [
+    [
+     "Under 10%",
+     "of personal desktop accounts"
+    ],
+    [
+     "Dec 30",
+     "lawsuit reportedly filed"
+    ]
+   ],
+   "source": "The Mac Observer  ·  CryptoSlate  ·  TweakTown, Dec 30-31, 2026",
+   "art": "ring",
+   "ring": {
+    "value": "10%",
+    "label": "of accounts, at most"
+   }
+  },
+  {
+   "label": "The competition",
+   "headline": "OpenAI eyes",
+   "accent": "a 2027 listing",
+   "body": "OpenAI is reportedly targeting a stock listing in the first half of 2027, per Business Insider; the report date is unverified. On December 30, The New York Times reported SpaceX engineers used Claude to improve Grok.",
+   "chips": [
+    [
+     "1H 2027",
+     "listing target, reportedly"
+    ],
+    [
+     "Dec 30",
+     "NYT report on Grok"
+    ]
+   ],
+   "source": "Business Insider (date unverified)  ·  Electrek, Dec 30, 2026",
+   "art": "network"
+  }
+ ],
+ "sources": [
+  [
+   "Market",
+   "FinancialContent, ANT historical prices",
+   "financialcontent.com  ·  Dec 31"
+  ],
+  [
+   "Filings",
+   "SEC EDGAR, Anthropic PBC submissions",
+   "sec.gov  ·  checked Jan 1"
+  ],
+  [
+   "Leadership",
+   "The Next Web (reported)",
+   "Dec 31"
+  ],
+  [
+   "Anthropic",
+   "The Mac Observer; CryptoSlate; TweakTown",
+   "Dec 30 to 31"
+  ],
+  [
+   "Competition",
+   "Business Insider via Stock Analysis; Electrek",
+   "date unverified  ·  Dec 30"
+  ]
+ ],
+ "narration": [
+  "This is Anthropic Daily News, for Saturday, January second, twenty twenty-seven! Let's get into it!",
+  "First, the market. U.S. markets were closed on Friday for New Year's Day. The latest close is Thursday's. Anthropic shares ended twenty twenty-six at one hundred forty-four dollars and seventy cents, down five point six five percent on the day, and down five point four percent over five sessions. That is seventy-four point three percent above the I P O price of eighty-three dollars. A share lock-up reportedly ends on January fifth. On filings, the newest item on S E C EDGAR is still a Form Four from December first.",
+  "Here is today at a glance. In leadership, no new confirmed reports. At Anthropic, no new launch today. And among rivals, OpenAI reportedly eyes a listing in the first half of this year.",
+  "Leadership. We found no new confirmed reports in the last twenty-four hours. The most recent item is from December thirty-first. Chief executive Dario Amodei reportedly said security is the top priority for the new year.",
+  "Anthropic news. No new official announcement was confirmed in the last day. The latest story is from December thirtieth and thirty-first. Anthropic ended a fraud test in Claude Desktop, and says it is deleting the data. A proposed class action was reportedly filed.",
+  "The competition. OpenAI is reportedly targeting a stock listing in the first half of twenty twenty-seven, according to Business Insider. The date of that report is unverified. And on December thirtieth, The New York Times reported that SpaceX engineers used Claude to improve Grok.",
+  "Sources for today's briefing are on screen. That's the briefing.",
+  "We bring you Anthropic breaking news every day. Please subscribe, tap like, and turn on alerts, so you never miss it. See you tomorrow."
+ ]
+}
