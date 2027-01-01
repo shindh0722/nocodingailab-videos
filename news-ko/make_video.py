@@ -148,8 +148,9 @@ NOTICE = notice.LIVE or "NOTICE" in os.environ   # NOTICE=1 builds a sample befo
 def page(fg, art="", box=None, src="", idx=""):
     x, y, w, h = box or (0, 0, 0, 0)
     foot = f"자료: {E(src)}" if src else "독립 제작 브리핑 · 앤트로픽과 관련 없는 채널 · 투자 조언 아님"
+    if NOTICE and __name__ == "__main__": foot = foot.replace(" · 투자 조언 아님", "") + " · " + notice.BAR   # specials import this file and add the line themselves
     return f"""<html><head><meta charset="utf-8"><style>{CSS}{notice.CSS}</style></head><body><div class="bg"></div>
-<div class="mast">{LOGO}<div class="word">{NAME}</div>{f"""<div class="ntb">{notice.BAR}</div>""" if NOTICE else ""}<div class="tk">ANT <b>{MK["close"]:.2f}</b> {move(MK["chg"])}</div><div class="md">{E(C["date_short"])} {E(C["weekday"])}</div></div>
+<div class="mast">{LOGO}<div class="word">{NAME}</div><div class="tk">ANT <b>{MK["close"]:.2f}</b> {move(MK["chg"])}</div><div class="md">{E(C["date_short"])} {E(C["weekday"])}</div></div>
 <div class="art" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px">{art}</div><div class="fg">{fg}</div><div class="foot"><span>{foot}</span><span>{E(idx)}</span></div></body></html>"""
 def hd(label, title, small=""): return f'<div class="hd"><div class="l">{E(label)}</div><div class="t">{E(title)}{f"<small>{E(small)}</small>" if small else ""}</div></div>'
 
