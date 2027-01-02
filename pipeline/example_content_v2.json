@@ -1,0 +1,627 @@
+{
+ "edition": "DAILY",
+ "weekday": "Saturday",
+ "date_short": "Jan 2, 2027",
+ "date_long": "Saturday, January 2, 2027",
+ "date_foot": "Jan 2, 2027",
+ "thumb_date": "Jan 2",
+ "year": "2027",
+ "tagline": "Markets, leadership, headlines and rivals",
+ "thumb_hook": "ANT ends 2026 at $144.70",
+ "market": {
+  "price": "$144.70",
+  "change": "-5.65%",
+  "up": false,
+  "chips": [
+   [
+    "-32%",
+    "volume vs 1-month average"
+   ],
+   [
+    "+74.3%",
+    "vs $83 IPO price"
+   ],
+   [
+    "Jan 5",
+    "lock-up ends, reportedly"
+   ]
+  ],
+  "note": "Newest SEC filing: a Form 4 filed December 1, 2026. No newer Anthropic filing appears on EDGAR as of January 1.",
+  "closes": [
+   [
+    "Dec 21",
+    148.5
+   ],
+   [
+    "22",
+    137.85
+   ],
+   [
+    "23",
+    152.91
+   ],
+   [
+    "24",
+    157.05
+   ],
+   [
+    "28",
+    154.16
+   ],
+   [
+    "29",
+    150.34
+   ],
+   [
+    "30",
+    153.37
+   ],
+   [
+    "31",
+    144.7
+   ]
+  ],
+  "chart_note": "US markets were closed Jan 1. Latest session: Dec 31.",
+  "source": "FinancialContent, ANT history  ·  SEC EDGAR"
+ },
+ "date_iso": "2027-01-02",
+ "headlines": [
+  {
+   "tag": "Lawsuit",
+   "text": "Claude users file proposed class action over device check",
+   "when": "Dec 30",
+   "narration": "Here are today's top stories. One. Two Claude users have filed a proposed class action against Anthropic, over a device check they say ran without consent."
+  },
+  {
+   "tag": "Security",
+   "text": "Amodei: security is the top priority for the new year",
+   "when": "Dec 30",
+   "narration": "Two. Chief executive Dario Amodei says security comes first in the new year, even if model development slows."
+  },
+  {
+   "tag": "Rivals",
+   "text": "SpaceX opens Grok 5 beta to top-tier subscribers",
+   "when": "Dec 31",
+   "narration": "Three. SpaceX has opened a beta of its new model, Grok Five, to top-tier subscribers and selected users."
+  },
+  {
+   "tag": "Lock-up",
+   "text": "Up to 303 million ANT shares can be sold from January 5",
+   "when": "Jan 5",
+   "narration": "Four. From January fifth, up to three hundred three million Anthropic shares come out of lock-up and can be sold."
+  },
+  {
+   "tag": "Policy",
+   "text": "New York AI safety law in force: 72-hour incident reports",
+   "when": "Jan 1",
+   "narration": "Five. New York's A I safety law is now in force. Large developers must report serious safety incidents within seventy-two hours."
+  },
+  {
+   "tag": "Chips",
+   "text": "AI chip export law in force; top Blackwell chips barred from China",
+   "when": "Jan 1",
+   "narration": "Six. The A I chip export control law has also taken effect. Nvidia's top Blackwell chips can no longer be sold to China."
+  },
+  {
+   "tag": "Customers",
+   "text": "Pushback on 30-day data retention for Opus 5.6",
+   "when": "Dec 29",
+   "narration": "Seven. Some enterprise customers are reportedly pushing back on a rule that keeps Claude Opus five point six conversations for thirty days."
+  },
+  {
+   "tag": "Google",
+   "text": "FT: FBI investigates Gemini 4 code leak",
+   "when": "Dec 29",
+   "narration": "Eight. The Financial Times reports that the F B I is investigating a leak of Google's Gemini Four code."
+  }
+ ],
+ "headline_sources": [
+  "TweakTown  ·  Barron's  ·  The Next Web  ·  9to5Mac  ·  Motley Fool",
+  "Best Lawyers  ·  TechCrunch  ·  Chip Dispatch  ·  The Information  ·  Financial Times"
+ ],
+ "stories": [
+  {
+   "label": "Lawsuit",
+   "chapter": "Deep dive 1: Claude class action",
+   "headline": "Device check heads",
+   "accent": "to court",
+   "what": "Two users filed suit in federal court in California, saying Claude Desktop checked device details without consent.",
+   "why": "(Analysis) Anthropic sells itself on safety and trust. Lost user trust could cost more than the lawsuit itself.",
+   "open": "The court has not certified a class. No public company response to the suit itself has been confirmed.",
+   "chips": [
+    [
+     "11",
+     "claims in the complaint"
+    ],
+    [
+     "Under 10%",
+     "personal accounts checked"
+    ],
+    [
+     "Dec 15-27",
+     "when the check ran"
+    ]
+   ],
+   "source": "TweakTown  ·  Invezz  ·  Barron's, Dec 31, 2026",
+   "narration": "Our first deep dive. On December thirtieth, two users, from Texas and Michigan, filed a complaint in federal court in California. They say Claude Desktop checked hardware identifiers and security settings without consent. Anthropic says it was a test to block mass-produced fake accounts, applied to fewer than ten percent of personal accounts. The company says it did not collect chats or documents, and that the code has been removed. It did admit the check was broader than needed. For a company built on safety, user trust may be the bigger cost. That part is our analysis. The court has not yet certified a class."
+  },
+  {
+   "label": "Leadership",
+   "chapter": "Deep dive 2: Security first",
+   "headline": "Amodei puts security",
+   "accent": "ahead of speed",
+   "what": "Amodei said an attack this week was stopped, partly by luck. More top researchers move to security work in January.",
+   "why": "(Analysis) The risk of model theft falls, but a slower next model could give rivals time to close the gap.",
+   "open": "Who attacked, how often, and the staff and budget involved are not public. No training start date was given.",
+   "chips": [
+    [
+     "6 weeks+",
+     "next model training delay"
+    ],
+    [
+     "January",
+     "new training start"
+    ],
+    [
+     "Jul 1",
+     "internal security deadline"
+    ]
+   ],
+   "source": "The Next Web  ·  Yahoo Finance  ·  The Hacker News, Dec 31, 2026",
+   "narration": "Second, Anthropic's security first pledge. Chief executive Dario Amodei said the company stopped an attack this week, but that luck played a part. So more of its top researchers will move to security work in January. Back in November, Anthropic had already pushed pre-training of its next model to January, a delay of more than six weeks. This announcement adds no further delay. The risk of a stolen model goes down. But if development slows, OpenAI and Google could narrow the gap. That is our analysis. The attackers and the security budget have not been disclosed."
+  },
+  {
+   "label": "Rivals",
+   "chapter": "Deep dive 3: Grok 5 beta",
+   "headline": "Grok 5 arrives,",
+   "accent": "competing on price",
+   "what": "SpaceX opened the Grok 5 beta to Ultra subscribers. An outside index scores it 60, below Claude Opus 5.6 at 65.",
+   "why": "(Analysis) Claude leads on quality, but SpaceX claims a lower cost per task. Enterprise price comparisons may grow.",
+   "open": "No general release date. The cost and in-house test figures are SpaceX's own and need independent checks.",
+   "chips": [
+    [
+     "65 : 60",
+     "Opus 5.6 vs Grok 5, index"
+    ],
+    [
+     "$15.62",
+     "cost per task, Opus"
+    ],
+    [
+     "$4.27",
+     "cost per task, Grok 5"
+    ]
+   ],
+   "source": "9to5Mac  ·  Tesla North (SpaceX figures, Artificial Analysis), Dec 31, 2026",
+   "narration": "Third, the rival model Grok Five. On December thirty-first, SpaceX released performance and pricing for the Grok Five beta. An outside evaluator gives it an overall score of sixty, below the sixty-five for Claude Opus five point six. The selling point is cost. By SpaceX's own figures, in one coding test, the cost per task was four dollars and twenty-seven cents for Grok, against fifteen dollars and sixty-two cents for Claude. SpaceX also claims the higher score in that test. Enterprise customers may compare prices more closely. That is our analysis. No date is set for a general release."
+  }
+ ],
+ "calendar": {
+  "source": "Highwire (prospectus dates; share counts are upper limits)  ·  Motley Fool  ·  US House",
+  "narration": [
+   "Now, what's ahead. U.S. markets reopen on Monday, January fourth. On January fifth, the second lock-up release lands on the same day as Nvidia's C E S press event. And on January twenty-seventh, the Federal Reserve announces its rate decision.",
+   "The lock-up releases cover up to three hundred three million shares on January fifth, and up to three hundred fifty-three million each on January nineteenth and February second. These are upper limits on what can be sold, not actual sales. A House hearing is set for February ninth. The date of the first earnings report has not been announced."
+  ],
+  "events": [
+   {
+    "date": "2027-01-05",
+    "kind": "lockup",
+    "short": "Lock-up",
+    "title": "Second lock-up release",
+    "detail": "up to 303M shares"
+   },
+   {
+    "date": "2027-01-05",
+    "kind": "industry",
+    "short": "Nvidia",
+    "title": "Nvidia CES press event",
+    "detail": "Jensen Huang reported; not a keynote"
+   },
+   {
+    "date": "2027-01-15",
+    "kind": "deriv",
+    "short": "Options",
+    "title": "",
+    "detail": ""
+   },
+   {
+    "date": "2027-01-18",
+    "kind": "holiday",
+    "short": "Closed",
+    "title": "",
+    "detail": ""
+   },
+   {
+    "date": "2027-01-19",
+    "kind": "lockup",
+    "short": "Lock-up",
+    "title": "Third lock-up release",
+    "detail": "up to 353M shares"
+   },
+   {
+    "date": "2027-01-27",
+    "kind": "policy",
+    "short": "Fed",
+    "title": "Fed rate decision",
+    "detail": "now 4.00% to 4.25%"
+   },
+   {
+    "date": "2027-02-02",
+    "kind": "lockup",
+    "short": "Lock-up",
+    "title": "Fourth lock-up release",
+    "detail": "up to 353M shares"
+   },
+   {
+    "date": "2027-02-09",
+    "kind": "policy",
+    "short": "Hearing",
+    "title": "US House AI hearing",
+    "detail": "Amodei among 5 listed witnesses"
+   },
+   {
+    "date": "2027-02-15",
+    "kind": "holiday",
+    "short": "Closed",
+    "title": "",
+    "detail": ""
+   },
+   {
+    "date": "2027-02-19",
+    "kind": "deriv",
+    "short": "Options",
+    "title": "",
+    "detail": ""
+   },
+   {
+    "date": null,
+    "kind": "earn",
+    "short": "Earnings",
+    "title": "First earnings report",
+    "detail": "expected late Jan to Feb, date not set"
+   },
+   {
+    "date": "2027-05-17",
+    "kind": "lockup",
+    "short": "Lock-up",
+    "title": "180-day lock-up deadline",
+    "detail": "up to 3.0B shares, may come earlier"
+   },
+   {
+    "date": "2027-11-18",
+    "kind": "lockup",
+    "short": "Lock-up",
+    "title": "Founders' lock-up deadline",
+    "detail": "up to 1.9B shares, may come earlier"
+   }
+  ]
+ },
+ "sources": [
+  [
+   "Market",
+   "FinancialContent, ANT historical prices; SEC EDGAR",
+   "Dec 31  ·  checked Jan 1"
+  ],
+  [
+   "Class action",
+   "TweakTown, Invezz, Barron's",
+   "Dec 31"
+  ],
+  [
+   "Security pledge",
+   "The Next Web, The Hacker News, Yahoo Finance",
+   "Dec 31"
+  ],
+  [
+   "Grok 5",
+   "9to5Mac, Tesla North",
+   "Dec 31"
+  ],
+  [
+   "New rules",
+   "Best Lawyers, TechCrunch, Chip Dispatch",
+   "Nov 10 to Dec 31"
+  ],
+  [
+   "Data retention",
+   "The Next Web, citing The Information",
+   "Dec 30"
+  ],
+  [
+   "Google leak",
+   "Decrypt, citing Financial Times",
+   "Dec 29"
+  ],
+  [
+   "Calendar",
+   "Highwire, Motley Fool, US House, Yahoo",
+   "Dec 26 to 31"
+  ]
+ ],
+ "narration": {
+  "intro": "This is Anthropic Daily News, for Saturday, January second, twenty twenty-seven! Let's get into it!",
+  "market": "Now Anthropic. The shares ended twenty twenty-six at one hundred forty-four dollars and seventy cents, down five point six five percent on the day. Volume was about one hundred six million shares, thirty-two percent below the one-month average. U.S. markets were closed on Friday for New Year's Day. On filings, the newest item on S E C EDGAR is still a Form Four from December first.",
+  "sources": "Sources for today's briefing are on screen. This video is for information only, and is not investment advice. That's the briefing.",
+  "cta": "We bring you Anthropic breaking news every day. Please subscribe, tap like, and turn on alerts, so you never miss it. See you tomorrow."
+ },
+ "history": [
+  [
+   "2026-11-19",
+   115.1,
+   92.72,
+   97.17,
+   857312347
+  ],
+  [
+   "2026-11-20",
+   92.56,
+   83.05,
+   88.91,
+   400460284
+  ],
+  [
+   "2026-11-23",
+   94.24,
+   84.61,
+   87.64,
+   254101726
+  ],
+  [
+   "2026-11-24",
+   83.49,
+   75.61,
+   81.91,
+   313046176
+  ],
+  [
+   "2026-11-25",
+   85.92,
+   73.85,
+   82.79,
+   293740430
+  ],
+  [
+   "2026-11-27",
+   93.39,
+   84.51,
+   91.88,
+   143747654
+  ],
+  [
+   "2026-11-30",
+   109.0,
+   95.66,
+   106.45,
+   378657615
+  ],
+  [
+   "2026-12-01",
+   113.16,
+   101.4,
+   110.76,
+   180832915
+  ],
+  [
+   "2026-12-02",
+   114.77,
+   106.31,
+   111.78,
+   131169035
+  ],
+  [
+   "2026-12-03",
+   123.2,
+   115.5,
+   121.04,
+   178704562
+  ],
+  [
+   "2026-12-04",
+   128.27,
+   111.52,
+   126.0,
+   189537306
+  ],
+  [
+   "2026-12-07",
+   120.15,
+   113.73,
+   115.68,
+   111396529
+  ],
+  [
+   "2026-12-08",
+   120.24,
+   110.48,
+   116.8,
+   99083619
+  ],
+  [
+   "2026-12-09",
+   121.55,
+   114.36,
+   118.47,
+   74623246
+  ],
+  [
+   "2026-12-10",
+   124.29,
+   115.05,
+   116.2,
+   83772696
+  ],
+  [
+   "2026-12-11",
+   124.0,
+   114.55,
+   121.64,
+   138306097
+  ],
+  [
+   "2026-12-14",
+   131.18,
+   117.25,
+   123.21,
+   153819188
+  ],
+  [
+   "2026-12-15",
+   131.84,
+   123.31,
+   129.22,
+   173356927
+  ],
+  [
+   "2026-12-16",
+   134.57,
+   125.36,
+   131.4,
+   143169517
+  ],
+  [
+   "2026-12-17",
+   139.89,
+   129.96,
+   137.5,
+   135701939
+  ],
+  [
+   "2026-12-18",
+   155.99,
+   136.09,
+   155.07,
+   565757769
+  ],
+  [
+   "2026-12-21",
+   150.71,
+   136.66,
+   148.5,
+   231599807
+  ],
+  [
+   "2026-12-22",
+   146.5,
+   135.12,
+   137.85,
+   168948501
+  ],
+  [
+   "2026-12-23",
+   153.07,
+   140.38,
+   152.91,
+   155156456
+  ],
+  [
+   "2026-12-24",
+   161.87,
+   154.52,
+   157.05,
+   104027107
+  ],
+  [
+   "2026-12-28",
+   157.79,
+   152.41,
+   154.16,
+   96213265
+  ],
+  [
+   "2026-12-29",
+   159.54,
+   149.21,
+   150.34,
+   110470231
+  ],
+  [
+   "2026-12-30",
+   154.88,
+   147.71,
+   153.37,
+   111887166
+  ],
+  [
+   "2026-12-31",
+   152.84,
+   141.97,
+   144.7,
+   106270000
+  ]
+ ],
+ "ipo_price": 83,
+ "usmarket": {
+  "date": "2026-12-31",
+  "indices": {
+   "sp500": [
+    7265.61,
+    -0.9
+   ],
+   "nasdaq": [
+    24493.17,
+    -0.96
+   ],
+   "dow": [
+    49520.78,
+    -0.88
+   ]
+  },
+  "sox": [
+   9339.92,
+   -1.6
+  ],
+  "nbi": [
+   7386.0,
+   -0.58
+  ],
+  "stocks": {
+   "NVDA": -1.27,
+   "AVGO": -1.7,
+   "AMD": -1.51,
+   "MSFT": -1.11,
+   "AMZN": -0.7,
+   "ORCL": -2.1,
+   "GOOGL": -0.39,
+   "META": -0.26,
+   "CRWD": -1.02,
+   "PANW": -1.79,
+   "FTNT": -0.54,
+   "AMGN": -0.6,
+   "GILD": -0.59,
+   "VRTX": -0.29,
+   "RKLB": -3.01,
+   "ASTS": -1.43
+  },
+  "near_close": [
+   "NVDA",
+   "AVGO",
+   "AMD",
+   "MSFT",
+   "AMZN",
+   "GOOGL",
+   "META",
+   "CRWD",
+   "PANW",
+   "AMGN",
+   "GILD",
+   "VRTX",
+   "RKLB",
+   "ASTS"
+  ],
+  "points": [
+   "All three indexes fell for a fourth session",
+   "Oil jumped on reports of a possible strike on Iran",
+   "S&P 500 finished 2026 up 5.9%"
+  ],
+  "source": "CNBC via Blockmedia  ·  Nasdaq indexes  ·  Investing.com  ·  Judal, Dec 31, 2026",
+  "narration": [
+   "First, Wall Street. On the last trading day of twenty twenty-six, the S and P five hundred fell zero point nine percent. The Nasdaq lost one percent, and the Dow zero point nine percent. All three indexes fell for a fourth straight session. Oil prices jumped on reports that the United States was weighing a strike on Iran, and that weighed on stocks. For the full year, the S and P five hundred gained five point nine percent.",
+   "Now the sectors. Among those closest to Anthropic, chips fell one point six percent, cloud one point three percent, and cybersecurity one point one percent. Internet platforms slipped just zero point three percent. Elsewhere, biotech lost zero point six percent, and space stocks two point two percent. Anthropic's drop was much steeper than the market's."
+  ]
+ },
+ "periods": {
+  "source": "Stock Analysis daily history  ·  Yahoo Finance  ·  Investing.com, Dec 31, 2026",
+  "note": "Listed for less than a year, so the table shows figures since listing instead of one year.",
+  "narration": "Here is the longer view. Against a week ago, the stock is down seven point nine percent. But it is up thirty-five point nine percent from a month ago, and seventy-four point three percent above the I P O price. Over the past week it traded between a high near one hundred sixty dollars, and a low near one hundred forty-two. Average daily volume has fallen from two hundred ten million shares since listing, to one hundred six million in the past week. So the price slipped on thin year-end trading."
+ }
+}
