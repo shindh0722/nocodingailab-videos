@@ -36,4 +36,4 @@ Content (see the example):
 - `sources`: up to 8 rows `[topic, publishers, dates]`.
 - `narration`: `intro`, `market`, `sources`, `cta`.
 
-Voices: two anchors take turns segment by segment (each headline is a segment): a woman opens, the man follows. Write each text so that it stands alone. Spell out numbers and dates, write acronyms with spaces (`I P O`, `S E C`, `F B I`, `A I`).
+Voices: two anchors take turns segment by segment (each headline is a segment): a woman opens (Kokoro `af_bella`; `af_heart` put faint clicks into the speech and is not used), the man follows. A de-click filter runs on every line. Write each text so that it stands alone. Spell out numbers and dates, write acronyms with spaces (`I P O`, `S E C`, `F B I`, `A I`).

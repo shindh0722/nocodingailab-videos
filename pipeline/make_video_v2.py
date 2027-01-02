@@ -393,8 +393,8 @@ def tts(lines):
             subprocess.run(["curl", "-sL", "--fail", "-m", "600", "-o", p + ".part", url], check=True); os.replace(p + ".part", p)
     k = Kokoro(os.path.join(mdir, "kokoro-v1.0.onnx"), os.path.join(mdir, "voices-v1.0.bin"))
     male = (k.get_voice_style("am_puck") * 0.6 + k.get_voice_style("am_liam") * 0.4).astype(np.float32)
-    female = os.environ.get("ANT_FEMALE", "af_heart")   # two anchors take turns, segment by segment: the woman opens, the man follows
-    eq = "highpass=f=90,equalizer=f=260:t=q:w=1.2:g=-4,equalizer=f=3200:t=q:w=1.0:g=2.5,treble=g=4:f=7000,acompressor=threshold=-18dB:ratio=3:attack=5:release=80"
+    female = os.environ.get("ANT_FEMALE", "af_bella")   # af_heart put faint clicks into the speech (owner heard them on 2027-01-02); af_bella measured clean. Two anchors take turns, segment by segment: the woman opens, the man follows
+    eq = "adeclick=w=40:o=75:a=2:t=4,highpass=f=90,equalizer=f=260:t=q:w=1.2:g=-4,equalizer=f=3200:t=q:w=1.0:g=2.5,treble=g=4:f=7000,acompressor=threshold=-18dB:ratio=3:attack=5:release=80"
     durs = []
     for i, t in enumerate(lines):
         a, sr = k.create(t, voice=female if i % 2 == 0 else male, speed=1.1, lang="en-us")
